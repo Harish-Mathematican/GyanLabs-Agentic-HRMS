@@ -39,7 +39,7 @@ def test_seed_services(fresh_hrms):
     em, lm, mm, tm, pm = fresh_hrms
     assert len(em.employees) >= 15
     assert "E001" in em.employees
-    assert em.employees["E001"]["name"] == "Dr. Harish Dhakal"
+    assert em.employees["E001"]["name"] == "Harish Dhakal"
     assert em.employees["E002"]["name"] == "Émilie Bouchard"
     assert em.employees["E003"]["name"] == "Liam Tremblay"
 
@@ -65,7 +65,7 @@ def test_add_and_search_employee(fresh_hrms):
     # Get details
     details = em.get_employee_details(new_id)
     assert details["name"] == "William Roy"
-    assert details["manager_name"] == "Dr. Harish Dhakal"
+    assert details["manager_name"] == "Harish Dhakal"
 
 
 def test_leave_management(fresh_hrms):

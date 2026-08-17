@@ -200,24 +200,31 @@ Add the following to your `claude_desktop_config.json`:
 
 ---
 
+## 📚 Company Policy Handbook
+
+All organizational rules, leave accrual matrices, hybrid work policies, and employee benefits are documented in our complete handbook:
+👉 **[View the Complete #Gyan Labs Employee Policy Handbook (POLICIES.md)](POLICIES.md)**
+
+---
+
 ## 💬 Example Agentic Prompts
 
 Try pasting any of these natural language instructions into Claude Desktop:
 
 ### 1. New Hire Onboarding
 ```text
-Onboard a new employee named Liam Davis as a Senior ML Engineer in the AI Research team reporting to Dr. Harish K.
+Onboard a new employee named Liam Davis as a Senior ML Engineer in the AI Research team reporting to Harish Dhakal.
 ```
 *Claude will autonomously look up Harish's ID, generate `liam.davis@gyanlabs.ai`, create the directory profile, generate the 30-day onboarding checklist, dispatch the welcome email, raise IT tickets for a MacBook Pro M3 Max + GPU cluster, and book the intro 1:1 meeting.*
 
 ### 2. Employee Offboarding
 ```text
-Execute offboarding for employee E005 (Rohan Deshmukh) due to career transition.
+Execute offboarding for employee E005 (Olivier Roy) due to career transition.
 ```
 
 ### 3. Leave & IT Asset Inquiry
 ```text
-What is Vikram Adithya's current leave balance, and does he have any open IT equipment requests?
+What is Liam Tremblay's current leave balance, and does he have any open IT equipment requests?
 ```
 
 ---

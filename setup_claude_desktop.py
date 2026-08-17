@@ -70,7 +70,7 @@ def configure_claude_desktop():
     print("\nNext Steps:")
     print("1. Restart Claude Desktop.")
     print("2. You will see 'gyanlabs-hr-agent' active with 20+ HR tools.")
-    print("3. Try prompt: 'Onboard a new AI Engineer named Liam Davis reporting to Dr. Harish K.'")
+    print("3. Try prompt: 'Onboard a new AI Engineer named Liam Davis reporting to Harish Dhakal.'")
 
 
 if __name__ == "__main__":

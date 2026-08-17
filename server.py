@@ -410,9 +410,9 @@ def send_branded_welcome_email(
 @mcp.prompt("onboard_new_employee")
 def prompt_onboard_new_employee(employee_name: str, manager_name: str, designation: str = "AI Engineer", department: str = "AI Research"):
     """
-    Full autonomous workflow to onboard a new employee into Gyan Labs.
+    Full autonomous workflow to onboard a new employee into #Gyan Labs.
     """
-    return f"""You are the autonomous HR Orchestrator for Gyan Labs.
+    return f"""You are the autonomous HR Orchestrator for #Gyan Labs.
 Please execute the comprehensive onboarding process for the following new hire:
 - Full Name: {employee_name}
 - Designation: {designation}

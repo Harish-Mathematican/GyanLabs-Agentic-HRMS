@@ -23,7 +23,7 @@ def seed_services(
     policy_manager: PolicyManager = None
 ) -> Dict[str, int]:
     """
-    Seeds all HRMS managers with coherent Gyan Labs enterprise data
+    Seeds all HRMS managers with coherent #Gyan Labs enterprise data
     featuring an authentic, diverse Canadian workforce across Toronto, Vancouver & Montreal hubs.
     """
 
@@ -31,7 +31,7 @@ def seed_services(
         # --- Executive Leadership & Founders ---
         {
             "emp_id": "E001",
-            "name": "Dr. Harish Dhakal",
+            "name": "Harish Dhakal",
             "manager_id": None,
             "email": "harish.dhakal@gyanlabs.ai",
             "department": "Executive",
@@ -46,7 +46,7 @@ def seed_services(
             "designation": "Head of AI Research & Operations (Montreal Hub)"
         },
 
-        # --- AI Research & LLM Systems (under Dr. Harish Dhakal) ---
+        # --- AI Research & LLM Systems (under Harish Dhakal) ---
         {
             "emp_id": "E003",
             "name": "Liam Tremblay",

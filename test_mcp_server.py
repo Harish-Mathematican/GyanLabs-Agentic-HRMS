@@ -40,12 +40,12 @@ def run_smoke_test():
 
     # 1. Directory lookup
     print("\n[1/7] Testing Employee Directory...")
-    details = get_employee_details("Dr. Harish Dhakal")
+    details = get_employee_details("Harish Dhakal")
     print(f"  [PASS] Found Employee: {details['name']} ({details['designation']})")
     assert details["emp_id"] == "E001"
 
     reports = get_direct_reports("E001")
-    print(f"  [PASS] Direct reports under Dr. Harish: {[r['name'] for r in reports]}")
+    print(f"  [PASS] Direct reports under Harish: {[r['name'] for r in reports]}")
 
     # 2. Add new employee
     print("\n[2/7] Testing Add Employee...")

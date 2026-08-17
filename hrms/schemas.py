@@ -1,14 +1,15 @@
 """
-Gyan Labs HRMS - Pydantic Data Models and Schemas
-=================================================
+#Gyan Labs HRMS - Pydantic Data Models and Schemas
+==================================================
 Defines strict type-safe schemas for Employees, Leave Requests,
-IT Tickets, Calendar Meetings, and HR Policies.
+IT Tickets, Calendar Meetings, and Regional HR Policies (Canada & United States).
 """
 
 from pydantic import BaseModel, Field, ConfigDict
 from typing import Optional, List, Literal, Dict, Any
 from datetime import date, datetime, timezone
 
+CountryType = Literal["Canada", "United States"]
 
 # ==========================================
 # Employee Schemas
@@ -17,9 +18,11 @@ class EmployeeBase(BaseModel):
     emp_id: str = Field(..., description="Unique employee identifier (e.g. E001)")
     name: str = Field(..., description="Full legal name of the employee")
     manager_id: Optional[str] = Field(None, description="Manager's employee ID, if any")
-    email: str = Field(..., description="Official Gyan Labs email address")
-    department: str = Field(default="Engineering", description="Department (AI Research, Product, Engineering, Ops)")
+    email: str = Field(..., description="Official #Gyan Labs email address")
+    department: str = Field(default="Engineering", description="Department (AI Research, Product, Engineering, Data, People Ops)")
     designation: str = Field(default="Software Engineer", description="Job title / designation")
+    country: CountryType = Field(default="Canada", description="Employment country ('Canada' or 'United States')")
+    hub_location: str = Field(default="Toronto, ON", description="Hub city / state / province (e.g. 'Toronto, ON', 'Montreal, QC', 'Seattle, WA', 'San Francisco, CA')")
     joined_date: Optional[date] = Field(default_factory=date.today, description="Date of joining")
 
     model_config = ConfigDict(from_attributes=True)
@@ -29,9 +32,11 @@ class EmployeeCreate(BaseModel):
     emp_id: str = Field(..., description="Unique employee identifier")
     name: str = Field(..., description="Full legal name of the employee")
     manager_id: Optional[str] = Field(None, description="Manager's employee ID (optional)")
-    email: str = Field(..., description="Official Gyan Labs email address")
-    department: Optional[str] = Field("Engineering", description="Department (AI Research, Product, Engineering, Ops)")
+    email: str = Field(..., description="Official #Gyan Labs email address")
+    department: Optional[str] = Field("Engineering", description="Department (AI Research, Product, Engineering, Data, People Ops)")
     designation: Optional[str] = Field("Software Engineer", description="Job title")
+    country: Optional[CountryType] = Field("Canada", description="Employment country ('Canada' or 'United States')")
+    hub_location: Optional[str] = Field("Toronto, ON", description="Hub location (e.g. 'Toronto, ON', 'Montreal, QC', 'Seattle, WA', 'San Francisco, CA')")
     joined_date: Optional[date] = Field(default_factory=date.today, description="Date joined")
 
 
@@ -46,9 +51,9 @@ LeaveType = Literal["Casual", "Sick", "Earned", "Vacation", "PTO", "Personal", "
 
 class LeaveBalance(BaseModel):
     emp_id: str = Field(..., description="Employee identifier")
-    casual_leave: int = Field(default=12, ge=0, description="Remaining casual leave days")
-    sick_leave: int = Field(default=10, ge=0, description="Remaining sick leave days")
-    earned_leave: int = Field(default=15, ge=0, description="Remaining earned / paid time off days")
+    casual_leave: int = Field(default=5, ge=0, description="Remaining personal / flex days")
+    sick_leave: int = Field(default=10, ge=0, description="Remaining sick & mental health days")
+    earned_leave: int = Field(default=20, ge=0, description="Remaining vacation / PTO days")
     total_balance: int = Field(..., ge=0, description="Total days remaining across all categories")
 
     model_config = ConfigDict(from_attributes=True)
@@ -57,7 +62,7 @@ class LeaveBalance(BaseModel):
 class LeaveHistoryItem(BaseModel):
     history_id: int = Field(..., description="Unique leave history record ID")
     emp_id: str = Field(..., description="Employee identifier")
-    leave_type: LeaveType = Field(default="Casual", description="Category of leave")
+    leave_type: LeaveType = Field(default="Vacation", description="Category of leave")
     leave_date: date = Field(..., description="Specific date of leave taken")
     reason: Optional[str] = Field(None, description="Reason for leave")
     request_id: int = Field(..., description="Group ID for multi-day requests")
@@ -67,7 +72,7 @@ class LeaveHistoryItem(BaseModel):
 
 class LeaveApplyRequest(BaseModel):
     emp_id: str = Field(..., description="Employee identifier")
-    leave_type: LeaveType = Field(default="Casual", description="Category of leave (Casual, Sick, Earned)")
+    leave_type: LeaveType = Field(default="Vacation", description="Category of leave (Vacation, Sick, Personal, PTO)")
     leave_dates: List[date] = Field(..., min_length=1, description="List of dates for the leave")
     reason: Optional[str] = Field("Personal time off", description="Reason for the leave request")
 
@@ -80,7 +85,7 @@ TicketPriority = Literal["Low", "Medium", "High", "Critical"]
 
 class TicketBase(BaseModel):
     emp_id: str = Field(..., description="Employee identifier who requested the ticket")
-    item: str = Field(..., description="Item requested (e.g. MacBook Pro M3, 4K Monitor, GPU Cloud Access)")
+    item: str = Field(..., description="Item requested (e.g. MacBook Pro 16\" M3 Max, 4K Monitor, GPU Cloud Access)")
     reason: str = Field(..., description="Business or technical justification for the request")
     priority: TicketPriority = Field(default="Medium", description="Urgency priority")
 
@@ -138,5 +143,6 @@ class PolicyItem(BaseModel):
     policy_id: str
     title: str
     category: str
+    country: Literal["Canada", "United States", "Global"]
     content: str
     last_updated: date

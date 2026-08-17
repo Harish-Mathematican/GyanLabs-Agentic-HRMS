@@ -1,8 +1,8 @@
 """
-Unit Test Suite for #Gyan Labs HRMS Services (North American Tech Roster)
-========================================================================
-Tests Employee Directory, Leave Manager, Meeting Scheduler,
-IT Ticket Lifecycle, Policy Engine, and Mock Emailer.
+Unit Test Suite for #Gyan Labs HRMS Services (North American Roster: Canada & US)
+================================================================================
+Tests Employee Directory (US/Canada), Leave Manager, Meeting Scheduler,
+IT Ticket Lifecycle, Regional Policy Engine (Canada vs US), and Mock Emailer.
 """
 
 import pytest
@@ -37,11 +37,12 @@ def fresh_hrms():
 
 def test_seed_services(fresh_hrms):
     em, lm, mm, tm, pm = fresh_hrms
-    assert len(em.employees) >= 15
+    assert len(em.employees) >= 16
     assert "E001" in em.employees
     assert em.employees["E001"]["name"] == "Harish Dhakal"
-    assert em.employees["E002"]["name"] == "Émilie Bouchard"
-    assert em.employees["E003"]["name"] == "Liam Tremblay"
+    assert em.employees["E001"]["country"] == "Canada"
+    assert em.employees["E011"]["name"] == "Ethan Sullivan"
+    assert em.employees["E011"]["country"] == "United States"
 
 
 def test_add_and_search_employee(fresh_hrms):
@@ -53,7 +54,9 @@ def test_add_and_search_employee(fresh_hrms):
         email="william.roy@gyanlabs.ai",
         manager_id="E001",
         department="AI Research",
-        designation="Junior AI Engineer"
+        designation="Junior AI Engineer",
+        country="Canada",
+        hub_location="Montreal, QC"
     )
     em.add_employee(emp)
     assert new_id in em.employees
@@ -66,6 +69,15 @@ def test_add_and_search_employee(fresh_hrms):
     details = em.get_employee_details(new_id)
     assert details["name"] == "William Roy"
     assert details["manager_name"] == "Harish Dhakal"
+    assert details["country"] == "Canada"
+
+
+def test_country_employee_filtering(fresh_hrms):
+    em, _, _, _, _ = fresh_hrms
+    can_emps = em.get_all_employees(country="Canada")
+    us_emps = em.get_all_employees(country="United States")
+    assert len(can_emps) >= 10
+    assert len(us_emps) >= 4
 
 
 def test_leave_management(fresh_hrms):
@@ -79,7 +91,7 @@ def test_leave_management(fresh_hrms):
         emp_id="E003",
         leave_type="Vacation",
         leave_dates=[today + timedelta(days=20), today + timedelta(days=21)],
-        reason="Banff / Whistler Vacation"
+        reason="Whistler AI Retreat"
     )
     result = lm.apply_leave(req)
     assert "Leave approved" in result
@@ -91,8 +103,8 @@ def test_meeting_scheduling_and_conflicts(fresh_hrms):
     req = MeetingCreate(
         emp_id="E001",
         meeting_dt=future_dt,
-        topic="#Gyan Labs Montreal & Toronto AI Strategy Review",
-        attendees=["E002", "E003"]
+        topic="#Gyan Labs Cross-Border Strategy Sync",
+        attendees=["E002", "E011"]
     )
     msg = mm.schedule_meeting(req)
     assert "scheduled successfully" in msg
@@ -105,34 +117,48 @@ def test_meeting_scheduling_and_conflicts(fresh_hrms):
 def test_ticket_lifecycle(fresh_hrms):
     _, _, _, tm, _ = fresh_hrms
     req = TicketCreate(
-        emp_id="E004",
+        emp_id="E012",
         item="NVIDIA H100 GPU Cloud Instance",
-        reason="Agentic model fine-tuning benchmark",
+        reason="Agentic model fine-tuning benchmark in Seattle",
         priority="Critical"
     )
     create_msg = tm.create_ticket(req)
     assert "Ticket [GL-T" in create_msg
 
     # Find created ticket
-    tickets = tm.list_tickets(employee_id="E004", priority="Critical")
+    tickets = tm.list_tickets(employee_id="E012", priority="Critical")
     assert len(tickets) > 0
     t_id = tickets[-1]["ticket_id"]
 
     # Update status
     update_msg = tm.update_ticket_status(
-        TicketStatusUpdate(status="In Progress", resolution_notes="GPU cluster provisioned in Montreal data center"),
+        TicketStatusUpdate(status="In Progress", resolution_notes="Provisioned in US-West data center"),
         t_id
     )
     assert "In Progress" in update_msg
 
 
-def test_policy_manager(fresh_hrms):
+def test_regional_policy_manager(fresh_hrms):
     _, _, _, _, pm = fresh_hrms
-    res = pm.search_policy("probation")
-    assert "Probation" in res
+    # Test Canadian policy filter
+    can_res = pm.search_policy("retirement", country="Canada")
+    assert "Group RRSP" in can_res
+    assert "401(k)" not in can_res
 
-    checklist = pm.generate_onboarding_checklist("Chloe Gagnon", "LLM Alignment Engineer", "AI Research")
-    assert "#Gyan Labs Onboarding Roadmap" in checklist
+    # Test US policy filter
+    us_res = pm.search_policy("retirement", country="United States")
+    assert "401(k)" in us_res
+    assert "Group RRSP" not in us_res
+
+    # Test Canadian Onboarding Checklist
+    can_chk = pm.generate_onboarding_checklist("Liam Tremblay", "AI Architect", "AI Research", country="Canada", hub_location="Toronto, ON")
+    assert "🇨🇦" in can_chk
+    assert "RRSP" in can_chk
+
+    # Test US Onboarding Checklist
+    us_chk = pm.generate_onboarding_checklist("Ava Henderson", "Staff AI Scientist", "AI Research", country="United States", hub_location="Seattle, WA")
+    assert "🇺🇸" in us_chk
+    assert "401(k)" in us_chk
 
 
 def test_email_sender_mock_mode():

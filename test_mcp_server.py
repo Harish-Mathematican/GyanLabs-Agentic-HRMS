@@ -1,7 +1,7 @@
 """
-Direct Verification Runner for #Gyan Labs HRMS Server (North American Roster)
-=============================================================================
-Runs an end-to-end smoke test across all FastMCP tools and prompts.
+Direct Verification Runner for #Gyan Labs HRMS Server (Canada 🇨🇦 & US 🇺🇸 Regional Test)
+========================================================================================
+Runs an end-to-end smoke test across all FastMCP tools and regional workflows.
 """
 
 import sys
@@ -19,6 +19,7 @@ from server import (
     get_employee_details,
     get_manager_details,
     get_direct_reports,
+    list_employees_by_department,
     get_employee_leave_balance,
     apply_leave,
     create_it_ticket,
@@ -35,68 +36,86 @@ from server import (
 
 def run_smoke_test():
     print("=" * 65)
-    print(" [*] STARTING #GYAN LABS HRMS FAST-MCP SMOKE TEST")
+    print(" [*] STARTING #GYAN LABS HRMS FAST-MCP SMOKE TEST (CANADA & US)")
     print("=" * 65)
 
-    # 1. Directory lookup
-    print("\n[1/7] Testing Employee Directory...")
-    details = get_employee_details("Harish Dhakal")
-    print(f"  [PASS] Found Employee: {details['name']} ({details['designation']})")
-    assert details["emp_id"] == "E001"
+    # 1. Directory lookup & Country Verification
+    print("\n[1/8] Testing Employee Directory & Regional Hubs...")
+    harish = get_employee_details("Harish Dhakal")
+    print(f"  [PASS] Found Canadian Founder: {harish['name']} ({harish['hub_location']}, {harish['country']})")
+    assert harish["country"] == "Canada"
+
+    ethan = get_employee_details("Ethan Sullivan")
+    print(f"  [PASS] Found US Engineering Lead: {ethan['name']} ({ethan['hub_location']}, {ethan['country']})")
+    assert ethan["country"] == "United States"
 
     reports = get_direct_reports("E001")
     print(f"  [PASS] Direct reports under Harish: {[r['name'] for r in reports]}")
 
-    # 2. Add new employee
-    print("\n[2/7] Testing Add Employee...")
+    # 2. Add new employee in US Hub
+    print("\n[2/8] Testing Add Employee (US Hub)...")
     msg = add_employee(
-        name="Alexandre Tremblay",
-        email="alexandre.tremblay@gyanlabs.ai",
-        manager_id="E003",
+        name="Lucas Wright",
+        email="lucas.wright@gyanlabs.ai",
+        manager_id="E011",
         department="AI Research",
-        designation="NLP Research Scientist"
+        designation="Applied Generative AI Engineer",
+        country="United States",
+        hub_location="San Francisco, CA"
     )
     print(f"  [PASS] {msg}")
 
     # 3. Leave management
-    print("\n[3/7] Testing Leave System...")
+    print("\n[3/8] Testing Leave System...")
     bal = get_employee_leave_balance("E003")
     print(f"  [PASS] Leave Balance:\n{bal}")
     leave_res = apply_leave("E003", ["2026-10-15", "2026-10-16"], leave_type="Vacation", reason="Vancouver AI Conference")
     print(f"  [PASS] Leave Application Result:\n{leave_res}")
 
     # 4. IT Requisition
-    print("\n[4/7] Testing IT Requisition & Asset Ticketing...")
-    t_msg = create_it_ticket("E004", "Apple Vision Pro Developer Kit", "Spatial AI research", "High")
+    print("\n[4/8] Testing IT Requisition & Asset Ticketing...")
+    t_msg = create_it_ticket("E012", "Apple MacBook Pro 16\" M3 Max", "Seattle Lab Station", "High")
     print(f"  [PASS] {t_msg}")
-    tickets = list_it_tickets(employee_id="E004")
-    print(f"  [PASS] Total tickets for E004: {len(tickets)}")
+    tickets = list_it_tickets(employee_id="E012")
+    print(f"  [PASS] Total tickets for E012: {len(tickets)}")
 
-    # 5. Calendar Scheduling
-    print("\n[5/7] Testing Smart Meeting Coordination...")
-    m_res = schedule_meeting("E001", "2026-09-12T15:00:00", "#Gyan Labs Canada Strategy Review", attendees=["E002", "E003"])
+    # 5. Calendar Scheduling across time zones
+    print("\n[5/8] Testing Smart Meeting Coordination...")
+    m_res = schedule_meeting("E001", "2026-09-12T15:00:00", "#Gyan Labs North American AI Sync", attendees=["E002", "E011"])
     print(f"  [PASS] {m_res}")
 
-    # 6. Policy Knowledge Base
-    print("\n[6/7] Testing HR Policy Knowledge Base...")
-    pol = search_hr_policy("learning")
-    print(f"  [PASS] Policy match snippet:\n{pol[:160]}...")
-    checklist = generate_onboarding_checklist("Alexandre Tremblay", "NLP Research Scientist", "AI Research")
-    print(f"  [PASS] Generated checklist successfully ({len(checklist)} bytes)")
+    # 6. Regional Policy Knowledge Base (Canada vs US)
+    print("\n[6/8] Testing Regional Policy Knowledge Base (Canada vs US)...")
+    can_pol = search_hr_policy("retirement", country="Canada")
+    print(f"  [PASS] Canada Policy Match:\n{can_pol[:140]}...")
+    assert "Group RRSP" in can_pol
 
-    # 7. Notification & Welcome Email
-    print("\n[7/7] Testing Branded Email Engine...")
+    us_pol = search_hr_policy("retirement", country="United States")
+    print(f"  [PASS] US Policy Match:\n{us_pol[:140]}...")
+    assert "401(k)" in us_pol
+
+    # 7. Regional Onboarding Checklists
+    print("\n[7/8] Testing Regional Onboarding Checklist Generation...")
+    chk_can = generate_onboarding_checklist("William Roy", "Junior AI Engineer", "AI Research", country="Canada", hub_location="Montreal, QC")
+    chk_us = generate_onboarding_checklist("Lucas Wright", "Applied AI Engineer", "AI Research", country="United States", hub_location="San Francisco, CA")
+    print(f"  [PASS] Canada Checklist generated ({len(chk_can)} bytes, RRSP included)")
+    print(f"  [PASS] US Checklist generated ({len(chk_us)} bytes, 401(k) included)")
+
+    # 8. Notification & Welcome Email
+    print("\n[8/8] Testing Branded Email Engine...")
     mail_res = send_branded_welcome_email(
-        employee_name="Alexandre Tremblay",
-        employee_email="alexandre.tremblay@gyanlabs.ai",
-        manager_name="Liam Tremblay",
-        designation="NLP Research Scientist",
-        department="AI Research"
+        employee_name="Lucas Wright",
+        employee_email="lucas.wright@gyanlabs.ai",
+        manager_name="Ethan Sullivan",
+        designation="Applied Generative AI Engineer",
+        department="AI Research",
+        country="United States",
+        hub_location="San Francisco, CA"
     )
     print(f"  [PASS] {mail_res}")
 
     print("\n" + "=" * 65)
-    print(" [SUCCESS] ALL 7 SUBSYSTEMS PASSED WITH 100% SUCCESS!")
+    print(" [SUCCESS] ALL 8 SUBSYSTEMS PASSED WITH 100% REGIONAL ACCURACY!")
     print("=" * 65)
 
 

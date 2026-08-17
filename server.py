@@ -1,18 +1,18 @@
 """
-Gyan Labs - Agentic HRMS Model Context Protocol (MCP) Server
-============================================================
-FastMCP Server exposing 20+ autonomous tools and workflows for Claude Desktop,
-Cursor, and AI Agents to manage the complete employee lifecycle, leave balances,
-IT asset requisitions, calendar meetings, and company policies.
+#Gyan Labs - Agentic HRMS Model Context Protocol (MCP) Server
+=============================================================
+FastMCP Server exposing 20+ autonomous tools and regionalized workflows (Canada 🇨🇦 & US 🇺🇸)
+for Claude Desktop, Cursor, and AI Agents to manage cross-border employee lifecycle,
+leave balances, IT asset requisitions, calendar meetings, and regional HR policies.
 
 DISCLAIMER:
-This codebase and simulated company profiles ("Gyan Labs / HashGyan") are created
+This codebase and simulated company profiles ("#Gyan Labs / HashGyan Technologies") are created
 exclusively for educational, learning, and open-source portfolio demonstration purposes.
 All employee records, emails, and data are entirely synthetic.
 """
 
 import os
-from typing import List, Dict, Optional, Any
+from typing import List, Dict, Optional, Any, Literal
 from datetime import datetime, date
 from dotenv import load_dotenv
 
@@ -23,6 +23,7 @@ try:
     from mcp.server.fastmcp import FastMCP
 except ImportError:
     from fastmcp import FastMCP
+
 from emails import EmailSender
 from hrms import (
     EmployeeManager,
@@ -46,7 +47,7 @@ meeting_manager = MeetingManager()
 ticket_manager = TicketManager()
 policy_manager = PolicyManager()
 
-# Seed with Gyan Labs data
+# Seed with North American #Gyan Labs data (Canada & US)
 seed_services(employee_manager, leave_manager, meeting_manager, ticket_manager, policy_manager)
 
 # Initialize Notification Engine
@@ -59,13 +60,11 @@ emailer = EmailSender(
 )
 
 # Initialize FastMCP Server Instance
-mcp = FastMCP(
-    "gyanlabs-hr-agent"
-)
+mcp = FastMCP("gyanlabs-hr-agent")
 
 
 # =====================================================================
-# 1. EMPLOYEE & ORG DIRECTORY TOOLS
+# 1. EMPLOYEE & ORG DIRECTORY TOOLS (Canada & US)
 # =====================================================================
 
 @mcp.tool()
@@ -74,16 +73,20 @@ def add_employee(
     email: str,
     manager_id: Optional[str] = None,
     department: str = "Engineering",
-    designation: str = "Software Engineer"
+    designation: str = "Software Engineer",
+    country: Literal["Canada", "United States"] = "Canada",
+    hub_location: str = "Toronto, ON"
 ) -> str:
     """
-    Add a new employee to the Gyan Labs HRMS directory.
+    Add a new employee to the #Gyan Labs directory with regional hub assignment.
     :param name: Full name of the employee
     :param email: Official email address (e.g. name@gyanlabs.ai)
     :param manager_id: Reporting manager's employee ID (e.g. E001)
-    :param department: Department name (e.g. AI Research, Engineering, Product, Ops)
-    :param designation: Job title (e.g. ML Engineer, AI Researcher)
-    :return: Confirmation message with the generated Employee ID
+    :param department: Department name (AI Research, Engineering, Product, Data, People Ops)
+    :param designation: Job title (e.g. Staff ML Engineer, Principal Architect)
+    :param country: Employment country ('Canada' or 'United States')
+    :param hub_location: Hub location (e.g. 'Toronto, ON', 'Montreal, QC', 'Seattle, WA', 'San Francisco, CA')
+    :return: Confirmation message with the generated Employee ID and regional hub
     """
     new_id = employee_manager.get_next_emp_id()
     emp = EmployeeCreate(
@@ -92,18 +95,21 @@ def add_employee(
         email=email,
         manager_id=manager_id,
         department=department,
-        designation=designation
+        designation=designation,
+        country=country,
+        hub_location=hub_location
     )
     employee_manager.add_employee(emp)
-    return f"Employee '{name}' added successfully to Gyan Labs directory with ID [{new_id}] in {department} department."
+    flag = "🇨🇦" if country == "Canada" else "🇺🇸"
+    return f"Employee '{name}' added successfully to #Gyan Labs directory with ID [{new_id}] in {department} ({flag} {hub_location}, {country})."
 
 
 @mcp.tool()
 def get_employee_details(name_or_id: str) -> Dict[str, Any]:
     """
-    Look up detailed employee profile by ID or full/partial name.
+    Look up detailed employee profile by ID or full/partial name, including country and hub location.
     :param name_or_id: Employee ID (e.g. 'E003') or employee name
-    :return: Complete employee profile details including reporting manager
+    :return: Complete employee profile details including reporting manager and regional hub
     """
     if name_or_id.upper() in employee_manager.employees:
         return employee_manager.get_employee_details(name_or_id.upper())
@@ -111,7 +117,7 @@ def get_employee_details(name_or_id: str) -> Dict[str, Any]:
     # Fuzzy search by name
     matches = employee_manager.search_employee_by_name(name_or_id)
     if not matches:
-        raise ValueError(f"No Gyan Labs employee found matching name or ID '{name_or_id}'.")
+        raise ValueError(f"No #Gyan Labs employee found matching name or ID '{name_or_id}'.")
 
     return employee_manager.get_employee_details(matches[0])
 
@@ -137,13 +143,17 @@ def get_direct_reports(manager_id: str) -> List[Dict[str, str]]:
 
 
 @mcp.tool()
-def list_employees_by_department(department: Optional[str] = None) -> List[Dict[str, Any]]:
+def list_employees_by_department(
+    department: Optional[str] = None,
+    country: Optional[str] = None
+) -> List[Dict[str, Any]]:
     """
-    List employees across the company or filtered by a specific department.
+    List employees across the company, optionally filtered by department and country.
     :param department: Optional department filter (e.g. 'AI Research', 'Engineering', 'Product')
+    :param country: Optional country filter ('Canada' or 'United States')
     :return: List of employee records
     """
-    return employee_manager.get_all_employees(department)
+    return employee_manager.get_all_employees(department=department, country=country)
 
 
 # =====================================================================
@@ -153,7 +163,7 @@ def list_employees_by_department(department: Optional[str] = None) -> List[Dict[
 @mcp.tool()
 def get_employee_leave_balance(emp_id: str) -> str:
     """
-    Get detailed breakdown of remaining leave balance (Casual, Sick, Earned/PTO).
+    Get detailed breakdown of remaining leave balance (Paid Vacation/PTO, Sick, Personal/Flex).
     :param emp_id: Employee ID (e.g. 'E004')
     :return: Formatted leave balance breakdown
     """
@@ -161,12 +171,17 @@ def get_employee_leave_balance(emp_id: str) -> str:
 
 
 @mcp.tool()
-def apply_leave(emp_id: str, leave_dates: List[str], leave_type: str = "Casual", reason: str = "Personal") -> str:
+def apply_leave(
+    emp_id: str,
+    leave_dates: List[str],
+    leave_type: str = "Vacation",
+    reason: str = "Personal"
+) -> str:
     """
     Submit a leave application for one or multiple dates.
     :param emp_id: Employee ID (e.g. 'E004')
     :param leave_dates: List of dates in YYYY-MM-DD format (e.g. ['2026-09-01', '2026-09-02'])
-    :param leave_type: Category ('Casual', 'Sick', 'Earned')
+    :param leave_type: Category ('Vacation', 'PTO', 'Sick', 'Personal', 'Casual')
     :param reason: Reason for time off
     :return: Confirmation of leave deduction and approval status
     """
@@ -199,7 +214,7 @@ def create_it_ticket(emp_id: str, item: str, reason: str, priority: str = "Mediu
     """
     Raise an IT equipment, hardware, or cloud compute requisition ticket.
     :param emp_id: Employee ID requesting the asset
-    :param item: Hardware/software item (e.g. 'MacBook Pro M3 Max', 'Cloud GPU Cluster', '4K Monitor')
+    :param item: Hardware/software item (e.g. 'MacBook Pro 16\" M3 Max', 'Cloud GPU Cluster Access', '4K Monitor')
     :param reason: Technical or business justification
     :param priority: Priority level ('Low', 'Medium', 'High', 'Critical')
     :return: Confirmation with ticket ID
@@ -252,10 +267,10 @@ def schedule_meeting(
     meeting_datetime_iso: str,
     topic: str,
     attendees: Optional[List[str]] = None,
-    location_or_link: Optional[str] = "Google Meet (Gyan Labs Workspace)"
+    location_or_link: Optional[str] = "Google Meet (#Gyan Labs Workspace)"
 ) -> str:
     """
-    Schedule a meeting with conflict detection for all participants.
+    Schedule a meeting with conflict detection for all participants across time zones.
     :param employee_id: Organizer employee ID (e.g. 'E001')
     :param meeting_datetime_iso: Datetime string in ISO format (e.g. '2026-09-05T14:00:00')
     :param topic: Subject or agenda of the meeting
@@ -303,29 +318,44 @@ def cancel_meeting(employee_id: str, meeting_datetime_iso: str, topic: Optional[
 
 
 # =====================================================================
-# 5. HR POLICY & KNOWLEDGE BASE TOOLS
+# 5. REGION-AWARE HR POLICY & KNOWLEDGE BASE TOOLS (Canada vs US)
 # =====================================================================
 
 @mcp.tool()
-def search_hr_policy(query: str) -> str:
+def search_hr_policy(query: str, country: Optional[str] = None) -> str:
     """
-    Search Gyan Labs HR policy handbook (leaves, probation, hybrid work, equipment stipend, benefits).
-    :param query: Keyword or topic to search (e.g. 'probation', 'remote', 'learning budget')
-    :return: Policy documentation matching the query
+    Search #Gyan Labs policy handbook with regional filtering (Canada 🇨🇦 vs. United States 🇺🇸).
+    :param query: Keyword or topic to search (e.g. 'leave', 'retirement', 'remote work', 'benefits', 'learning')
+    :param country: Optional region filter ('Canada' or 'United States') to ensure accurate local compliance
+    :return: Formatted regional policy documentation
     """
-    return policy_manager.search_policy(query)
+    return policy_manager.search_policy(query=query, country=country)
 
 
 @mcp.tool()
-def generate_onboarding_checklist(employee_name: str, designation: str, department: str) -> str:
+def generate_onboarding_checklist(
+    employee_name: str,
+    designation: str,
+    department: str,
+    country: Literal["Canada", "United States"] = "Canada",
+    hub_location: str = "Toronto, ON"
+) -> str:
     """
-    Generate an end-to-end 30-day onboarding checklist customized for a new hire's role.
+    Generate an end-to-end 30-day onboarding checklist tailored for Canada or US employment.
     :param employee_name: Full name of the new hire
     :param designation: Role (e.g. 'Senior AI Research Engineer')
     :param department: Department (e.g. 'AI Research')
+    :param country: Employment country ('Canada' or 'United States')
+    :param hub_location: Hub location (e.g. 'Toronto, ON', 'Montreal, QC', 'Seattle, WA', 'San Francisco, CA')
     :return: Markdown checklist roadmap
     """
-    return policy_manager.generate_onboarding_checklist(employee_name, designation, department)
+    return policy_manager.generate_onboarding_checklist(
+        employee_name=employee_name,
+        designation=designation,
+        department=department,
+        country=country,
+        hub_location=hub_location
+    )
 
 
 # =====================================================================
@@ -340,7 +370,7 @@ def send_email(
     is_html: bool = False
 ) -> str:
     """
-    Send an email notification via Gyan Labs SMTP dispatcher (with Mock fallback).
+    Send an email notification via #Gyan Labs SMTP dispatcher (with Mock fallback).
     :param to_emails: List of recipient email addresses
     :param subject: Email subject line
     :param body: Email text or HTML content
@@ -362,33 +392,44 @@ def send_branded_welcome_email(
     employee_email: str,
     manager_name: str,
     designation: str,
-    department: str
+    department: str,
+    country: str = "Canada",
+    hub_location: str = "Toronto, ON"
 ) -> str:
     """
-    Send a beautifully formatted Gyan Labs onboarding email with initial credentials and links.
+    Send a beautifully formatted #Gyan Labs onboarding email with initial credentials and regional details.
     :param employee_name: New employee name
     :param employee_email: Assigned corporate email (e.g. first.last@gyanlabs.ai)
     :param manager_name: Reporting manager's name
     :param designation: Job title
     :param department: Department
+    :param country: Country of employment ('Canada' or 'United States')
+    :param hub_location: Assigned hub location
     :return: Confirmation status
     """
+    flag = "🇨🇦" if "can" in country.lower() else "🇺🇸"
+    retirement_note = "Group RRSP (5% matching)" if "can" in country.lower() else "401(k) Plan (4% matching)"
+    stipend_note = "$1,350 CAD" if "can" in country.lower() else "$1,000 USD"
+
     body_content = f"""
     <p>Dear <strong>{employee_name}</strong>,</p>
-    <p>Welcome to <strong>Gyan Labs (HashGyan Technologies)</strong>! We are thrilled to welcome you as our new <strong>{designation}</strong> in the <strong>{department}</strong> team.</p>
+    <p>Welcome to <strong>#Gyan Labs (HashGyan Technologies)</strong>! We are thrilled to welcome you as our new <strong>{designation}</strong> in the <strong>{department}</strong> team based out of our {flag} <strong>{hub_location}</strong> hub.</p>
     
     <div style="background-color: #f8fafc; border-left: 4px solid #38bdf8; padding: 15px; margin: 20px 0; border-radius: 4px;">
-        <h3 style="margin-top: 0; color: #0f172a;">Your Account Information</h3>
+        <h3 style="margin-top: 0; color: #0f172a;">Your Account & Regional Package Details</h3>
         <p style="margin: 5px 0;"><strong>Corporate Email:</strong> {employee_email}</p>
         <p style="margin: 5px 0;"><strong>Reporting Manager:</strong> {manager_name}</p>
-        <p style="margin: 5px 0;"><strong>First Day Access:</strong> Check your personal inbox for temporary single sign-on (SSO) credentials.</p>
+        <p style="margin: 5px 0;"><strong>Regional Hub:</strong> {flag} {hub_location} ({country})</p>
+        <p style="margin: 5px 0;"><strong>Retirement Plan:</strong> {retirement_note}</p>
+        <p style="margin: 5px 0;"><strong>Home Office Setup Allowance:</strong> {stipend_note}</p>
+        <p style="margin: 5px 0;"><strong>First Day Access:</strong> Check your personal email for single sign-on (SSO) activation.</p>
     </div>
 
-    <p>Your hardware and workstation tickets have been submitted to IT, and an introductory sync with your manager has been scheduled.</p>
-    <p>Best regards,<br><strong>Gyan Labs People Operations Team</strong></p>
+    <p>Your hardware requisition tickets have been routed to the regional IT fulfillment center, and an introductory sync with your manager has been booked.</p>
+    <p>Warm regards,<br><strong>#Gyan Labs People Operations Team</strong></p>
     """
     html_email = emailer.generate_branded_html(
-        title="Welcome to Gyan Labs",
+        title="Welcome to #Gyan Labs",
         headline=f"Welcome aboard, {employee_name}!",
         message_body=body_content,
         action_url="https://gyanlabs.ai/onboarding",
@@ -396,7 +437,7 @@ def send_branded_welcome_email(
     )
 
     return emailer.send_email(
-        subject=f"Welcome to Gyan Labs - {employee_name}!",
+        subject=f"Welcome to #Gyan Labs - {employee_name}!",
         body=html_email,
         to_emails=[employee_email],
         html=True
@@ -404,39 +445,63 @@ def send_branded_welcome_email(
 
 
 # =====================================================================
-# 7. AGENTIC PROMPTS & MULTI-STEP WORKFLOWS
+# 7. REGION-AWARE AGENTIC PROMPTS & MULTI-STEP WORKFLOWS
 # =====================================================================
 
 @mcp.prompt("onboard_new_employee")
-def prompt_onboard_new_employee(employee_name: str, manager_name: str, designation: str = "AI Engineer", department: str = "AI Research"):
+def prompt_onboard_new_employee(
+    employee_name: str,
+    manager_name: str,
+    country: str = "Canada",
+    hub_location: str = "Toronto, ON",
+    designation: str = "AI Engineer",
+    department: str = "AI Research"
+):
     """
-    Full autonomous workflow to onboard a new employee into #Gyan Labs.
+    Full autonomous workflow to onboard a new employee with country-specific compliance (Canada vs US).
     """
+    flag = "🇨🇦" if "can" in country.lower() else "🇺🇸"
     return f"""You are the autonomous HR Orchestrator for #Gyan Labs.
-Please execute the comprehensive onboarding process for the following new hire:
+Please execute the comprehensive onboarding process for the following new hire in {flag} {country}:
 - Full Name: {employee_name}
+- Country & Hub: {flag} {country} ({hub_location})
 - Designation: {designation}
 - Department: {department}
 - Reporting Manager: {manager_name}
 
 Follow this exact step-by-step workflow:
-1. Lookup the manager's details using `get_employee_details(name_or_id="{manager_name}")` to obtain their Manager ID and email.
-2. Generate an official email address format: `{employee_name.lower().replace(' ', '.')}@gyanlabs.ai`.
-3. Add the employee to the HRMS directory using `add_employee`.
-4. Generate the 30-day onboarding checklist using `generate_onboarding_checklist`.
-5. Dispatch the branded welcome email using `send_branded_welcome_email`.
-6. Raise IT requisition tickets for developer equipment (e.g. MacBook Pro M3 Max, Cloud GPU cluster access) using `create_it_ticket`.
+1. Lookup the manager's details using `get_employee_details(name_or_id="{manager_name}")` to confirm their Manager ID and email.
+2. Generate an official corporate email address format: `{employee_name.lower().replace(' ', '.')}@gyanlabs.ai`.
+3. Add the employee to the directory using `add_employee` specifying country="{country}" and hub_location="{hub_location}".
+4. Generate the region-specific onboarding checklist using `generate_onboarding_checklist(employee_name="{employee_name}", designation="{designation}", department="{department}", country="{country}", hub_location="{hub_location}")`.
+5. Dispatch the branded welcome email with local benefits using `send_branded_welcome_email`.
+6. Raise IT requisition tickets for developer equipment (e.g. MacBook Pro 16" M3 Max, Cloud GPU cluster access) using `create_it_ticket`.
 7. Schedule an introductory 1:1 onboarding meeting between the new employee and their manager within the next 3 business days using `schedule_meeting`.
-8. Provide a final summary table of all actions completed with IDs, links, and confirmations.
+8. Output a final summary table of all actions completed with IDs, links, and regional confirmations.
+"""
+
+
+@mcp.prompt("inquire_regional_hr_policy")
+def prompt_inquire_policy(topic: str, country: str = "Canada"):
+    """
+    Autonomous workflow to query and explain HR policies specific to Canada or the United States.
+    """
+    return f"""You are the #Gyan Labs People Operations Advisor.
+A team member is asking about '{topic}' for our {country} workforce.
+
+Steps to follow:
+1. Query the regional policy using `search_hr_policy(query="{topic}", country="{country}")`.
+2. Clearly explain the specific entitlements, limits, allowances, and procedures for {country}.
+3. Provide direct actionable next steps (e.g. how to apply for leave, submit an expense, or enroll in benefits).
 """
 
 
 @mcp.prompt("offboard_employee")
 def prompt_offboard_employee(employee_name: str, reason: str = "Voluntary Resignation"):
     """
-    Autonomous workflow to execute graceful employee offboarding and asset reclamation.
+    Autonomous workflow to execute graceful employee offboarding and regional asset reclamation.
     """
-    return f"""You are the HR and IT Security Orchestrator for Gyan Labs.
+    return f"""You are the HR and IT Security Orchestrator for #Gyan Labs.
 Please execute the offboarding workflow for:
 - Employee Name: {employee_name}
 - Offboarding Reason: {reason}
@@ -444,7 +509,7 @@ Please execute the offboarding workflow for:
 Steps to follow:
 1. Lookup employee details and manager using `get_employee_details`.
 2. Retrieve any outstanding IT assets and open tickets using `list_it_tickets`.
-3. Check remaining leave balance and compute final leave encashment entitlement using `get_employee_leave_balance`.
+3. Check remaining leave balance and compute final vacation PTO encashment entitlement per local labor standards using `get_employee_leave_balance`.
 4. Schedule an Exit Interview meeting with the HR Director and Manager using `schedule_meeting`.
 5. Send a formal offboarding notification email to the employee and IT security team.
 6. Provide a complete departure checklist and asset handover status report.
@@ -454,9 +519,9 @@ Steps to follow:
 @mcp.prompt("conduct_quarterly_performance_review")
 def prompt_quarterly_review(manager_name: str, quarter: str = "Q3 2026"):
     """
-    Autonomous workflow to organize team quarterly reviews and 1:1 evaluation sessions.
+    Autonomous workflow to organize team quarterly reviews and 1:1 evaluation sessions across North American hubs.
     """
-    return f"""You are the Gyan Labs People & Culture AI Assistant.
+    return f"""You are the #Gyan Labs People & Culture AI Assistant.
 Orchestrate the {quarter} Performance Review cycle for manager: {manager_name}.
 
 Steps to follow:
@@ -474,5 +539,4 @@ Steps to follow:
 # =====================================================================
 
 if __name__ == "__main__":
-    # Runs standard IO transport for Claude Desktop / Cursor MCP clients
     mcp.run(transport="stdio")

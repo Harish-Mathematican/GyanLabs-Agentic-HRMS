@@ -1,9 +1,9 @@
 """
 #Gyan Labs HRMS - HR Policy & Onboarding Knowledge Base Subsystem
 =================================================================
-Provides fast retrieval of company policies, North American PTO benchmarks,
-probation guidelines, health benefits, RRSP/401(k) retirement matches, and
-automated role-specific onboarding checklist roadmaps.
+Provides region-aware policy lookup (Canada vs. United States) covering
+PTO rules, Group RRSP vs 401(k), health plans, WFH stipends, and
+customized regional onboarding checklists.
 """
 
 from typing import Dict, List, Any, Optional
@@ -12,99 +12,171 @@ from datetime import date
 
 class PolicyManager:
     def __init__(self):
-        self.policies: Dict[str, Dict[str, Any]] = {
-            "leave_policy": {
-                "title": "#Gyan Labs North American PTO & Leave Policy",
-                "category": "Time Off & Benefits",
-                "summary": "20 Paid Vacation Days (PTO), 10 Sick & Mental Health Days, 5 Personal Days, plus 11-12 Statutory / Federal Holidays.",
+        self.regional_policies: Dict[str, Dict[str, Any]] = {
+            # --- Canada Specific Policies ---
+            "canada_leave_policy": {
+                "country": "Canada",
+                "title": "#Gyan Labs Canada PTO & Statutory Leave Policy",
+                "category": "Time Off & Leaves",
+                "summary": "20 Paid Vacation Days (PTO), 10 Sick & Mental Health Days, 5 Personal Days, plus 11 Canadian Statutory Holidays.",
                 "details": (
-                    "Vacation PTO accrues at 1.67 days per month worked. Up to 10 days of unused vacation can be "
-                    "carried forward annually. Sick leave of more than 3 consecutive business days requires medical certification. "
-                    "Unused accrued vacation is fully encashable upon formal offboarding in compliance with provincial and federal labor standards."
+                    "• Vacation PTO accrues at 1.67 days/month with up to 10 days annual carryover.\n"
+                    "• 11 Statutory Holidays observed per province (e.g. Ontario Family Day, Quebec St-Jean-Baptiste Day).\n"
+                    "• Full payout of accrued, unused vacation upon separation under Provincial Employment Standards (ESA/CNESST).\n"
+                    "• Sick leave > 3 consecutive days requires a medical practitioner's note."
                 )
             },
-            "probation_policy": {
-                "title": "Probation, Onboarding & Confirmation Policy",
-                "category": "Employment Standards",
-                "summary": "Standard 90-day (3-month) probationary period with milestone syncs at 30, 60, and 90 days.",
-                "details": (
-                    "During probation, employee progress is evaluated on AI systems engineering deliverable quality, code review participation, "
-                    "and cross-functional team alignment. Notice period during probation is 2 weeks (10 business days); 4 weeks post-confirmation."
-                )
-            },
-            "remote_work_policy": {
-                "title": "Hybrid Workplace & Remote Collaboration Policy",
-                "category": "Workplace Arrangements",
-                "summary": "Hybrid-first model: Core collaboration focus on Tuesday & Thursday; flexible remote work otherwise.",
-                "details": (
-                    "#Gyan Labs provides a $1,000 USD / $1,350 CAD one-time home office setup reimbursement and "
-                    "$100 USD / $135 CAD per month for high-speed fiber internet and mobile communication."
-                )
-            },
-            "equipment_policy": {
-                "title": "Developer Hardware, IT Assets & GPU Compute Policy",
-                "category": "IT Infrastructure & Security",
-                "summary": "Apple MacBook Pro 16\" (M3 Max, 64GB RAM) / Linux Workstations, dual 4K displays, and dedicated Cloud GPU cluster access.",
-                "details": (
-                    "Every new engineer is entitled to top-tier hardware, YubiKey 5C NFC dual security keys, and dedicated "
-                    "NVIDIA H100 / A100 GPU cluster access hosted in Canadian and US-East data centers. Requisitions are processed via the HRMS IT ticketing tool."
-                )
-            },
-            "learning_stipend": {
-                "title": "Continuous Learning & Tier-1 AI Conference Sponsorship",
-                "category": "Growth & Benefits",
-                "summary": "$2,000 USD / $2,700 CAD annual professional development budget + 100% conference sponsorship.",
-                "details": (
-                    "Employees co-authoring or presenting papers at tier-1 AI conferences (NeurIPS, ICML, ICLR, CVPR, ACL, KDD, AAAI) "
-                    "receive 100% full corporate sponsorship including registration, flights, and accommodations."
-                )
-            },
-            "retirement_and_health": {
-                "title": "Extended Health, Dental & Retirement Plans (RRSP / 401k)",
+            "canada_benefits_retirement": {
+                "country": "Canada",
+                "title": "Canada Extended Health, Dental & Group RRSP Matching",
                 "category": "Compensation & Benefits",
-                "summary": "100% employer-paid extended health/dental + 5% Group RRSP match (Canada) / 4% 401(k) match (US).",
+                "summary": "100% employer-paid extended medical/dental + 5% Group RRSP matching on base salary.",
                 "details": (
-                    "Comprehensive prescription drug, vision, paramedical, dental, and 24/7 EFAP mental health coverage. "
-                    "#Gyan Labs matches employee retirement contributions up to 5% base salary in Canada (Group RRSP) and 4% in the US (401k)."
+                    "• 100% employer-paid coverage for prescription drugs, dental care, optical/vision, and paramedical practitioners (massage, physio, chiro).\n"
+                    "• Group RRSP Matching: #Gyan Labs matches employee contributions dollar-for-dollar up to 5% of base salary.\n"
+                    "• Mental Health: 24/7 confidential EFAP support with licensed Canadian therapists."
+                )
+            },
+            "canada_remote_work": {
+                "country": "Canada",
+                "title": "Canada Hybrid Workspace & Connectivity Stipends",
+                "category": "Workplace Arrangements",
+                "summary": "$1,350 CAD one-time home office setup reimbursement + $135 CAD / month fiber internet stipend.",
+                "details": (
+                    "• $1,350 CAD one-time tax-free equipment allowance for ergonomic desk, chair, and lighting.\n"
+                    "• $135 CAD monthly reimbursement for high-speed residential fiber internet and cell communication.\n"
+                    "• Anchor in-office collaborative days: Tuesday & Thursday at Toronto, Montreal, and Vancouver hubs."
+                )
+            },
+            "canada_learning_stipend": {
+                "country": "Canada",
+                "title": "Canada Continuous Learning & AI Conference Grants",
+                "category": "Growth & Mastery",
+                "summary": "$2,700 CAD annual professional development budget + 100% AI research conference travel sponsorship.",
+                "details": (
+                    "• $2,700 CAD per calendar year for courses, certifications, and technical books.\n"
+                    "• 100% sponsorship (registration, flights, hotels) for presenting papers at NeurIPS, ICML, ICLR, CVPR, ACL."
+                )
+            },
+
+            # --- United States Specific Policies ---
+            "us_leave_policy": {
+                "country": "United States",
+                "title": "#Gyan Labs US PTO & Federal Holiday Policy",
+                "category": "Time Off & Leaves",
+                "summary": "20 Paid Vacation Days (PTO), 10 Sick & Wellness Days, 5 Flex Days, plus 12 US Federal Holidays.",
+                "details": (
+                    "• PTO accrues at 1.67 days/month with up to 10 days annual rollover.\n"
+                    "• 12 US Federal Holidays observed (including Juneteenth, MLK Day, Thanksgiving & Black Friday).\n"
+                    "• Accrued PTO payout upon termination in compliance with California (CA Labor Code § 227.3), Washington, and state regulations.\n"
+                    "• Sick leave administered in accordance with applicable state and municipal paid sick leave ordinances."
+                )
+            },
+            "us_benefits_retirement": {
+                "country": "United States",
+                "title": "US Healthcare (PPO/HDHP), HSA/FSA & 401(k) Matching",
+                "category": "Compensation & Benefits",
+                "summary": "Comprehensive PPO/HDHP Health/Dental/Vision + 4% 401(k) matching on eligible compensation.",
+                "details": (
+                    "• Choice of comprehensive nationwide PPO or HDHP (with annual HSA employer contribution of $1,000).\n"
+                    "• 100% company-paid Dental and Vision insurance.\n"
+                    "• 401(k) Retirement Plan: #Gyan Labs matches 100% of employee contributions up to 4% of eligible salary with immediate vesting.\n"
+                    "• Mental Health: Free subscription to digital therapy and mindfulness counseling."
+                )
+            },
+            "us_remote_work": {
+                "country": "United States",
+                "title": "US Hybrid Workspace & Connectivity Stipends",
+                "category": "Workplace Arrangements",
+                "summary": "$1,000 USD one-time home office setup reimbursement + $100 USD / month internet stipend.",
+                "details": (
+                    "• $1,000 USD one-time equipment reimbursement for home ergonomics.\n"
+                    "• $100 USD monthly stipend for high-speed residential broadband and mobile services.\n"
+                    "• Anchor collaborative days: Tuesday & Thursday at Seattle and Bay Area innovation centers."
+                )
+            },
+            "us_learning_stipend": {
+                "country": "United States",
+                "title": "US Continuous Learning & AI Conference Grants",
+                "category": "Growth & Mastery",
+                "summary": "$2,000 USD annual learning budget + 100% AI research conference travel sponsorship.",
+                "details": (
+                    "• $2,000 USD per calendar year for technical development, research papers, and cloud certifications.\n"
+                    "• 100% corporate sponsorship for authors/presenters at tier-1 AI conferences (NeurIPS, ICML, ICLR, CVPR, ACL)."
                 )
             }
         }
 
-    def search_policy(self, query: str) -> str:
+    def search_policy(self, query: str, country: Optional[str] = None) -> str:
         """
-        Search #Gyan Labs HR policies by keyword or topic.
+        Search #Gyan Labs HR policies by topic and optionally filter by country ('Canada' or 'United States').
         """
         q = query.lower()
+        target_country = None
+        if country:
+            target_country = "Canada" if "can" in country.lower() else "United States"
+
         matches = []
-        for key, p in self.policies.items():
-            if q in key or q in p["title"].lower() or q in p["summary"].lower() or q in p["details"].lower():
+        for key, p in self.regional_policies.items():
+            # Country filter
+            if target_country and p["country"] != target_country:
+                continue
+
+            if (
+                q in key
+                or q in p["title"].lower()
+                or q in p["category"].lower()
+                or q in p["summary"].lower()
+                or q in p["details"].lower()
+            ):
+                flag = "🇨🇦" if p["country"] == "Canada" else "🇺🇸"
                 matches.append(
-                    f"### {p['title']} [{p['category']}]\n"
+                    f"### {flag} {p['title']} [{p['category']} - {p['country']}]\n"
                     f"**Summary:** {p['summary']}\n"
-                    f"**Details:** {p['details']}\n"
+                    f"**Details:**\n{p['details']}\n"
                 )
+
         if not matches:
-            return f"No policies found matching query '{query}'. Available policy areas: {', '.join(self.policies.keys())}."
+            region_str = f" for {target_country}" if target_country else ""
+            return f"No policies found matching query '{query}'{region_str}. Try searching for 'leave', 'retirement', 'remote', or 'learning'."
+
         return "\n---\n".join(matches)
 
-    def generate_onboarding_checklist(self, employee_name: str, designation: str, department: str) -> str:
+    def generate_onboarding_checklist(
+        self,
+        employee_name: str,
+        designation: str,
+        department: str,
+        country: str = "Canada",
+        hub_location: str = "Toronto, ON"
+    ) -> str:
         """
-        Generates a comprehensive Day-1 to Day-30 onboarding roadmap tailored for a new #Gyan Labs hire.
+        Generates a region-specific Day-1 to Day-30 onboarding roadmap for Canada or United States.
         """
-        return f"""
-# 🚀 #Gyan Labs Onboarding Roadmap for {employee_name} ({designation} - {department})
+        is_canada = "can" in country.lower()
+        country_name = "Canada" if is_canada else "United States"
+        flag = "🇨🇦" if is_canada else "🇺🇸"
+        retirement_plan = "Group RRSP enrollment (5% match)" if is_canada else "401(k) Retirement enrollment (4% match)"
+        currency = "CAD" if is_canada else "USD"
+        stipend = "$1,350 CAD" if is_canada else "$1,000 USD"
+        tax_form = "TD1 & Provincial Tax Forms" if is_canada else "W-4 & State Withholding Forms"
 
-## Day 1: Welcome, Identity & Access Setup
+        return f"""
+# 🚀 #Gyan Labs Onboarding Roadmap {flag} ({country_name})
+**Employee:** {employee_name} | **Role:** {designation} ({department}) | **Hub:** {hub_location}
+
+## Day 1: Identity, Hardware & Zero-Trust Setup
 - [ ] Welcome email dispatched with corporate Google Workspace credentials (`@gyanlabs.ai`)
-- [ ] IT Workstation provisioned (MacBook Pro 16" M3 Max / Linux Workstation + dual YubiKeys)
-- [ ] Added to #Gyan Labs Slack channels: `#general`, `#engineering`, `#ai-research`, `#announcements`
+- [ ] Provision MacBook Pro 16" M3 Max / Linux Workstation + Dual YubiKeys (shipped from nearest regional depot)
+- [ ] Added to #Gyan Labs Slack channels: `#general`, `#engineering`, `#ai-research`, `#{hub_location.split(',')[0].lower()}-hub`
 - [ ] 1:1 Intro meeting with Reporting Manager
 
-## Week 1: Ramp-up & Context
-- [ ] Complete #Gyan Labs Security Compliance (SOC 2, Zero-Trust, PIPEDA/GDPR privacy)
+## Week 1: Regional HR, Tax & Security Compliance
+- [ ] Complete {tax_form} in the #Gyan Labs People Portal
+- [ ] Enroll in {retirement_plan}
+- [ ] Claim home office setup reimbursement ({stipend})
+- [ ] Complete Zero-Trust Security Compliance & SOC 2 certification
 - [ ] Local dev environment & HashGyan Cloud GPU cluster sandbox access configured
-- [ ] Architecture deep-dive walkthrough with Team Systems Lead
-- [ ] Team welcome lunch / virtual coffee connect
 
 ## Month 1: Milestone & 30-Day Check-in
 - [ ] First code contribution / pull request merged or research experiment benchmarked

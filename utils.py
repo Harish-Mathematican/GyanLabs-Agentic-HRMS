@@ -1,8 +1,8 @@
 """
-Gyan Labs HRMS - Seed Services & Data Generator (Canadian Tech Hub Roster)
-==========================================================================
+#Gyan Labs HRMS - Seed Services & Data Generator (North American Roster: Canada & US)
+======================================================================================
 Populates employee directories, manager hierarchies, multi-category leave balances,
-scheduled calendar syncs, and IT requisition tickets for Gyan Labs / HashGyan Canada.
+scheduled calendar syncs, and IT requisition tickets across Canadian & US tech hubs.
 
 DISCLAIMER:
 All names, personas, job titles, and contact information are 100% fictional and
@@ -24,18 +24,22 @@ def seed_services(
 ) -> Dict[str, int]:
     """
     Seeds all HRMS managers with coherent #Gyan Labs enterprise data
-    featuring an authentic, diverse Canadian workforce across Toronto, Vancouver & Montreal hubs.
+    featuring a cross-border North American workforce (Canada 🇨🇦 & United States 🇺🇸).
     """
 
     employees_data = [
-        # --- Executive Leadership & Founders ---
+        # ==========================================
+        # 1. EXECUTIVE LEADERSHIP & FOUNDERS
+        # ==========================================
         {
             "emp_id": "E001",
             "name": "Harish Dhakal",
             "manager_id": None,
             "email": "harish.dhakal@gyanlabs.ai",
             "department": "Executive",
-            "designation": "Chief Technology Officer & Co-Founder"
+            "designation": "Chief Technology Officer & Co-Founder",
+            "country": "Canada",
+            "hub_location": "Toronto, ON"
         },
         {
             "emp_id": "E002",
@@ -43,17 +47,23 @@ def seed_services(
             "manager_id": None,
             "email": "emilie.bouchard@gyanlabs.ai",
             "department": "Executive",
-            "designation": "Head of AI Research & Operations (Montreal Hub)"
+            "designation": "Head of AI Research & Operations",
+            "country": "Canada",
+            "hub_location": "Montreal, QC"
         },
 
-        # --- AI Research & LLM Systems (under Harish Dhakal) ---
+        # ==========================================
+        # 2. AI RESEARCH & AGENTIC SYSTEMS (Canada Hubs)
+        # ==========================================
         {
             "emp_id": "E003",
             "name": "Liam Tremblay",
             "manager_id": "E001",
             "email": "liam.tremblay@gyanlabs.ai",
             "department": "AI Research",
-            "designation": "Principal AI Systems Architect"
+            "designation": "Principal AI Systems Architect",
+            "country": "Canada",
+            "hub_location": "Toronto, ON"
         },
         {
             "emp_id": "E004",
@@ -61,7 +71,9 @@ def seed_services(
             "manager_id": "E003",
             "email": "maya.campbell@gyanlabs.ai",
             "department": "AI Research",
-            "designation": "Senior Generative AI & Agentic Systems Engineer"
+            "designation": "Senior Generative AI & Agentic Systems Engineer",
+            "country": "Canada",
+            "hub_location": "Vancouver, BC"
         },
         {
             "emp_id": "E005",
@@ -69,7 +81,9 @@ def seed_services(
             "manager_id": "E003",
             "email": "olivier.roy@gyanlabs.ai",
             "department": "AI Research",
-            "designation": "Machine Learning Research Scientist"
+            "designation": "Machine Learning Research Scientist",
+            "country": "Canada",
+            "hub_location": "Montreal, QC"
         },
         {
             "emp_id": "E006",
@@ -77,17 +91,23 @@ def seed_services(
             "manager_id": "E003",
             "email": "chloe.gagnon@gyanlabs.ai",
             "department": "AI Research",
-            "designation": "LLM Alignment & Evaluation Engineer"
+            "designation": "LLM Alignment & Evaluation Engineer",
+            "country": "Canada",
+            "hub_location": "Montreal, QC"
         },
 
-        # --- Platform Engineering & Cloud Infrastructure (under Émilie) ---
+        # ==========================================
+        # 3. PLATFORM & CLOUD INFRASTRUCTURE (Canada Hubs)
+        # ==========================================
         {
             "emp_id": "E007",
             "name": "Lucas MacDonald",
             "manager_id": "E002",
             "email": "lucas.macdonald@gyanlabs.ai",
             "department": "Engineering",
-            "designation": "Staff Cloud & MLOps Infrastructure Lead"
+            "designation": "Staff Cloud & MLOps Infrastructure Lead",
+            "country": "Canada",
+            "hub_location": "Toronto, ON"
         },
         {
             "emp_id": "E008",
@@ -95,7 +115,9 @@ def seed_services(
             "manager_id": "E007",
             "email": "sophie.lefebvre@gyanlabs.ai",
             "department": "Product",
-            "designation": "Senior Product Manager - Agentic Platforms"
+            "designation": "Senior Product Manager - Agentic Platforms",
+            "country": "Canada",
+            "hub_location": "Montreal, QC"
         },
         {
             "emp_id": "E009",
@@ -103,7 +125,9 @@ def seed_services(
             "manager_id": "E007",
             "email": "benjamin.cote@gyanlabs.ai",
             "department": "Engineering",
-            "designation": "Senior Distributed Systems Engineer"
+            "designation": "Senior Distributed Systems Engineer",
+            "country": "Canada",
+            "hub_location": "Quebec City, QC"
         },
         {
             "emp_id": "E010",
@@ -111,51 +135,77 @@ def seed_services(
             "manager_id": "E007",
             "email": "isabella.morin@gyanlabs.ai",
             "department": "Engineering",
-            "designation": "Fullstack Developer & MCP Integrations Engineer"
+            "designation": "Fullstack Developer & MCP Integrations Engineer",
+            "country": "Canada",
+            "hub_location": "Ottawa, ON"
         },
 
-        # --- Data Platform & Applied AI Solutions ---
+        # ==========================================
+        # 4. UNITED STATES INNOVATION HUBS (SF, Seattle, NY, Austin)
+        # ==========================================
         {
             "emp_id": "E011",
-            "name": "Marcus Leblanc",
-            "manager_id": "E002",
-            "email": "marcus.leblanc@gyanlabs.ai",
-            "department": "Data Engineering",
-            "designation": "Lead Data Platform Architect"
+            "name": "Ethan Sullivan",
+            "manager_id": "E001",
+            "email": "ethan.sullivan@gyanlabs.ai",
+            "department": "Engineering",
+            "designation": "VP of US Engineering & Platforms",
+            "country": "United States",
+            "hub_location": "San Francisco, CA"
         },
         {
             "emp_id": "E012",
-            "name": "Connor O'Connor",
+            "name": "Ava Henderson",
             "manager_id": "E011",
-            "email": "connor.oconnor@gyanlabs.ai",
-            "department": "Data Engineering",
-            "designation": "Senior Data Pipeline & Vector DB Engineer"
+            "email": "ava.henderson@gyanlabs.ai",
+            "department": "AI Research",
+            "designation": "Staff Applied LLM Scientist",
+            "country": "United States",
+            "hub_location": "Seattle, WA"
         },
-
-        # --- Information Security & People Operations ---
         {
             "emp_id": "E013",
+            "name": "Noah Reynolds",
+            "manager_id": "E011",
+            "email": "noah.reynolds@gyanlabs.ai",
+            "department": "Data Engineering",
+            "designation": "Lead Vector Database & Data Pipeline Architect",
+            "country": "United States",
+            "hub_location": "New York, NY"
+        },
+        {
+            "emp_id": "E014",
+            "name": "Harper Martinez",
+            "manager_id": "E011",
+            "email": "harper.martinez@gyanlabs.ai",
+            "department": "Engineering",
+            "designation": "Senior GPU Acceleration Engineer",
+            "country": "United States",
+            "hub_location": "Austin, TX"
+        },
+
+        # ==========================================
+        # 5. SECURITY & PEOPLE OPERATIONS (Cross-Border)
+        # ==========================================
+        {
+            "emp_id": "E015",
             "name": "Charlotte Bélanger",
             "manager_id": "E001",
             "email": "charlotte.belanger@gyanlabs.ai",
             "department": "Security & IT",
-            "designation": "Chief Information Security & Zero-Trust Lead"
+            "designation": "Chief Information Security & Zero-Trust Lead",
+            "country": "Canada",
+            "hub_location": "Montreal, QC"
         },
         {
-            "emp_id": "E014",
+            "emp_id": "E016",
             "name": "Jackson Fraser",
             "manager_id": "E002",
             "email": "jackson.fraser@gyanlabs.ai",
             "department": "People Ops",
-            "designation": "Senior People Operations & Talent Partner"
-        },
-        {
-            "emp_id": "E015",
-            "name": "Audrey Simard",
-            "manager_id": "E014",
-            "email": "audrey.simard@gyanlabs.ai",
-            "department": "People Ops",
-            "designation": "Technical HR & Onboarding Specialist"
+            "designation": "Senior People Operations & Talent Partner (North America)",
+            "country": "Canada",
+            "hub_location": "Toronto, ON"
         }
     ]
 
@@ -165,7 +215,7 @@ def seed_services(
         employee_manager.employees[emp_id] = emp
         employee_manager.manager_map[emp_id] = emp["manager_id"]
 
-    # 2. Populate Leave Manager with realistic history and Canadian PTO allowances
+    # 2. Populate Leave Manager with realistic North American PTO pools
     current_date = date.today()
     request_id_counter = 101
 
@@ -183,9 +233,9 @@ def seed_services(
             leave_date = current_date - timedelta(days=days_ago)
             category = random.choice(["Vacation PTO", "Sick Leave", "Personal Day"])
             reasons = {
-                "Vacation PTO": "Family trip to Banff / Whistler / West Coast",
+                "Vacation PTO": "Family vacation (Banff / Whistler / Tahoe)",
                 "Sick Leave": "Recovery from seasonal flu",
-                "Personal Day": "Personal errands and home appointments"
+                "Personal Day": "Personal appointments & family time"
             }
 
             history_entry = {
@@ -203,16 +253,16 @@ def seed_services(
     meeting_topics = [
         "Weekly Agentic AI Architecture Sync",
         "MCP Server Integration & Performance Review",
-        "Quarterly Canadian Tech Hub Roadmap Planning",
+        "Cross-Border US/Canada AI Strategy Sync",
         "1:1 Bi-weekly Mentorship & Progress Sync",
         "Production Incident Post-Mortem & Safeguards",
         "Model Context Protocol (MCP) Design Discussion",
-        "Zero-Trust Cloud Security & Compliance Audit"
+        "Zero-Trust Security & SOC 2 Compliance Audit"
     ]
     locations = [
-        "Google Meet - Montreal Hub Room",
-        "Toronto Innovation Hub (Boardroom 5A)",
-        "Vancouver Pacific Lounge / Virtual",
+        "Google Meet - Montreal/Toronto AI Room",
+        "San Francisco Innovation Hub (Floor 12)",
+        "Seattle Pacific Boardroom / Virtual",
         "HashGyan Command Center"
     ]
 
@@ -220,13 +270,11 @@ def seed_services(
         emp_id = emp["emp_id"]
         num_meetings = random.randint(2, 4)
         for i in range(num_meetings):
-            # Scheduled over the next 14 days
             meeting_day = current_date + timedelta(days=random.randint(1, 14))
             hour = random.choice([10, 11, 14, 15, 16])
             dt = datetime(meeting_day.year, meeting_day.month, meeting_day.day, hour, 0, 0)
             dt_iso = dt.isoformat()
 
-            # Select 1-2 colleagues as attendees
             peer_ids = [e["emp_id"] for e in employees_data if e["emp_id"] != emp_id]
             attendees = random.sample(peer_ids, random.randint(1, 2))
 
@@ -290,6 +338,6 @@ if __name__ == "__main__":
     pm = PolicyManager()
 
     stats = seed_services(em, lm, mm, tm, pm)
-    print("Gyan Labs Canada HRMS Seeding Completed:")
+    print("#Gyan Labs North American HRMS Seeding Completed:")
     for k, v in stats.items():
         print(f"  • {k.capitalize()}: {v}")

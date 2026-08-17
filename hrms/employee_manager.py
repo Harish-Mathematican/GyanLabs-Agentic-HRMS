@@ -1,8 +1,8 @@
 """
-Gyan Labs HRMS - Employee Directory & Org Hierarchy Manager
-===========================================================
+#Gyan Labs HRMS - Employee Directory & Org Hierarchy Manager
+============================================================
 Handles employee creation, lookup, fuzzy name search, manager chain,
-department tracking, and direct report queries.
+department tracking, regional filtering (Canada / United States), and direct report queries.
 """
 
 from typing import List, Dict, Optional, Any
@@ -19,7 +19,7 @@ class EmployeeManager:
 
     def get_next_emp_id(self) -> str:
         """
-        Generate the next sequential Gyan Labs employee ID (e.g. E001, E002, ...).
+        Generate the next sequential #Gyan Labs employee ID (e.g. E001, E002, ...).
         """
         if not self.employees:
             return "E001"
@@ -34,7 +34,7 @@ class EmployeeManager:
 
     def add_employee(self, emp: EmployeeCreate) -> Dict[str, Any]:
         """
-        Add a new employee to Gyan Labs directory.
+        Add a new employee to #Gyan Labs directory with regional hub assignment.
         Raises ValueError if emp_id exists or manager_id is invalid.
         """
         emp_id = emp.emp_id
@@ -42,7 +42,7 @@ class EmployeeManager:
             raise ValueError(f"Employee with ID '{emp_id}' already exists.")
 
         if emp.manager_id and emp.manager_id not in self.employees:
-            raise ValueError(f"Manager ID '{emp.manager_id}' does not exist in Gyan Labs directory.")
+            raise ValueError(f"Manager ID '{emp.manager_id}' does not exist in #Gyan Labs directory.")
 
         emp_dict = emp.model_dump()
         self.employees[emp_id] = emp_dict
@@ -51,7 +51,7 @@ class EmployeeManager:
 
     def get_employee_details(self, emp_id: str) -> Dict[str, Any]:
         """
-        Retrieve complete profile for an employee ID.
+        Retrieve complete profile for an employee ID, including regional hub and manager.
         """
         if emp_id not in self.employees:
             raise ValueError(f"Employee ID '{emp_id}' not found.")
@@ -105,18 +105,27 @@ class EmployeeManager:
                 "emp_id": eid,
                 "name": self.employees[eid]["name"],
                 "designation": self.employees[eid].get("designation", "Team Member"),
-                "email": self.employees[eid]["email"]
+                "email": self.employees[eid]["email"],
+                "country": self.employees[eid].get("country", "Canada"),
+                "hub_location": self.employees[eid].get("hub_location", "Toronto, ON")
             }
             for eid, mgr in self.manager_map.items()
             if mgr == manager_id
         ]
         return reports
 
-    def get_all_employees(self, department: Optional[str] = None) -> List[Dict[str, Any]]:
+    def get_all_employees(
+        self,
+        department: Optional[str] = None,
+        country: Optional[str] = None
+    ) -> List[Dict[str, Any]]:
         """
-        List all employees, optionally filtered by department.
+        List all employees, optionally filtered by department and country (Canada or United States).
         """
         emps = list(self.employees.values())
         if department:
             emps = [e for e in emps if e.get("department", "").lower() == department.lower()]
+        if country:
+            country_norm = "Canada" if "can" in country.lower() else "United States"
+            emps = [e for e in emps if e.get("country", "").lower() == country_norm.lower()]
         return emps

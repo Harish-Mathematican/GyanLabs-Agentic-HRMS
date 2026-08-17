@@ -6,6 +6,10 @@
 [![Claude Desktop](https://img.shields.io/badge/Claude%20Desktop-Compatible-D97706.svg)](https://claude.ai/download)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
+> [!NOTE]
+> **Educational & Demonstration Disclaimer:**
+> This project, including the fictitious company identity ("Gyan Labs / HashGyan"), employee personas, email domains (`@gyanlabs.ai`), internal policies, and datasets, is created strictly for **educational, portfolio, and research demonstration purposes**. All characters, roles, and enterprise scenarios are entirely synthetic and creative simulations. Any resemblance to real persons, living or deceased, or actual corporate entities is purely coincidental.
+
 **GyanLabs-Agentic-HRMS** is an enterprise-grade **Model Context Protocol (MCP)** server that equips AI assistants (like Claude Desktop, Cursor, and custom agentic frameworks) with the power to autonomously orchestrate the entire employee lifecycle.
 
 From **end-to-end employee onboarding** and **IT asset provisioning** to **smart meeting coordination** and **leave management**, this server provides 20+ production-ready tools and agentic prompts.
@@ -232,7 +236,17 @@ pytest tests/ -v
 
 ---
 
+## ⚖️ Legal & Educational Disclaimer
+
+This software and its associated datasets, documentation, and simulated company structures ("Gyan Labs / HashGyan") are developed strictly for **educational, instructional, research, and non-commercial portfolio demonstrations**. 
+
+- **Fictional Entity:** "Gyan Labs" is a fictional entity created solely to demonstrate Model Context Protocol (MCP) tool design and agentic workflows.
+- **Synthetic Data:** All employee records, names, email addresses (`@gyanlabs.ai`), dates, and policies are generated synthetically. Any resemblance to real persons, living or deceased, or actual organizations is purely coincidental.
+- **No Warranty:** This software is provided under the open-source MIT License "as is", without warranty of any kind. Users are responsible for ensuring compliance with applicable data privacy, email dispatching, and security policies in their respective jurisdictions.
+
+---
+
 ## 📜 License
 
 This project is open-source under the [MIT License](LICENSE).  
-Developed by **Gyan Labs** (Part of **HashGyan Technologies**).
+Developed by **Harish Dhakal** (Gyan Labs AI Systems Demo).

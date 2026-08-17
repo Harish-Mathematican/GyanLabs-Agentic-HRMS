@@ -5,7 +5,10 @@ FastMCP Server exposing 20+ autonomous tools and workflows for Claude Desktop,
 Cursor, and AI Agents to manage the complete employee lifecycle, leave balances,
 IT asset requisitions, calendar meetings, and company policies.
 
-Part of HashGyan Technologies AI Suite.
+DISCLAIMER:
+This codebase and simulated company profiles ("Gyan Labs / HashGyan") are created
+exclusively for educational, learning, and open-source portfolio demonstration purposes.
+All employee records, emails, and data are entirely synthetic.
 """
 
 import os

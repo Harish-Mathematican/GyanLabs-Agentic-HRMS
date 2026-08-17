@@ -3,6 +3,10 @@ Gyan Labs HRMS - Seed Services & Data Generator (Canadian Tech Hub Roster)
 ==========================================================================
 Populates employee directories, manager hierarchies, multi-category leave balances,
 scheduled calendar syncs, and IT requisition tickets for Gyan Labs / HashGyan Canada.
+
+DISCLAIMER:
+All names, personas, job titles, and contact information are 100% fictional and
+synthetically generated solely for educational and open-source demonstration purposes.
 """
 
 from typing import Dict, List, Any

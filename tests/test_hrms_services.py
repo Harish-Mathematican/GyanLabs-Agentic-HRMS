@@ -1,6 +1,6 @@
 """
-Unit Test Suite for Gyan Labs HRMS Services (Canadian Roster)
-=============================================================
+Unit Test Suite for #Gyan Labs HRMS Services (North American Tech Roster)
+========================================================================
 Tests Employee Directory, Leave Manager, Meeting Scheduler,
 IT Ticket Lifecycle, Policy Engine, and Mock Emailer.
 """
@@ -77,9 +77,9 @@ def test_leave_management(fresh_hrms):
     today = date.today()
     req = LeaveApplyRequest(
         emp_id="E003",
-        leave_type="Casual",
+        leave_type="Vacation",
         leave_dates=[today + timedelta(days=20), today + timedelta(days=21)],
-        reason="Banff Vacation"
+        reason="Banff / Whistler Vacation"
     )
     result = lm.apply_leave(req)
     assert "Leave approved" in result
@@ -91,7 +91,7 @@ def test_meeting_scheduling_and_conflicts(fresh_hrms):
     req = MeetingCreate(
         emp_id="E001",
         meeting_dt=future_dt,
-        topic="Gyan Labs Montreal & Toronto AI Strategy Review",
+        topic="#Gyan Labs Montreal & Toronto AI Strategy Review",
         attendees=["E002", "E003"]
     )
     msg = mm.schedule_meeting(req)
@@ -129,17 +129,17 @@ def test_ticket_lifecycle(fresh_hrms):
 def test_policy_manager(fresh_hrms):
     _, _, _, _, pm = fresh_hrms
     res = pm.search_policy("probation")
-    assert "Probation and Confirmation Policy" in res
+    assert "Probation" in res
 
     checklist = pm.generate_onboarding_checklist("Chloe Gagnon", "LLM Alignment Engineer", "AI Research")
-    assert "Gyan Labs Onboarding Roadmap" in checklist
+    assert "#Gyan Labs Onboarding Roadmap" in checklist
 
 
 def test_email_sender_mock_mode():
     sender = EmailSender(mock_mode=True)
     res = sender.send_email(
         subject="Test Onboarding",
-        body="Welcome to Gyan Labs",
+        body="Welcome to #Gyan Labs",
         to_emails=["test@gyanlabs.ai"]
     )
     assert "Email simulated successfully" in res

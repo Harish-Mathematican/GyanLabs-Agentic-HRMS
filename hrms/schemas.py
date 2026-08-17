@@ -42,7 +42,7 @@ class EmployeeRead(EmployeeBase):
 # ==========================================
 # Leave & PTO Schemas
 # ==========================================
-LeaveType = Literal["Casual", "Sick", "Earned", "Floating Holiday"]
+LeaveType = Literal["Casual", "Sick", "Earned", "Vacation", "PTO", "Personal", "Floating Holiday", "Mental Health"]
 
 class LeaveBalance(BaseModel):
     emp_id: str = Field(..., description="Employee identifier")

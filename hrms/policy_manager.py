@@ -1,8 +1,9 @@
 """
-Gyan Labs HRMS - HR Policy & Onboarding Knowledge Base Subsystem
-================================================================
-Provides fast retrieval of company policies, probation guidelines,
-benefits, working hours, and automated onboarding checklist generators.
+#Gyan Labs HRMS - HR Policy & Onboarding Knowledge Base Subsystem
+=================================================================
+Provides fast retrieval of company policies, North American PTO benchmarks,
+probation guidelines, health benefits, RRSP/401(k) retirement matches, and
+automated role-specific onboarding checklist roadmaps.
 """
 
 from typing import Dict, List, Any, Optional
@@ -13,56 +14,65 @@ class PolicyManager:
     def __init__(self):
         self.policies: Dict[str, Dict[str, Any]] = {
             "leave_policy": {
-                "title": "Gyan Labs Paid Time Off & Leave Policy",
-                "category": "Time Off",
-                "summary": "12 Casual Leaves, 10 Sick Leaves, 15 Earned Leaves per calendar year.",
+                "title": "#Gyan Labs North American PTO & Leave Policy",
+                "category": "Time Off & Benefits",
+                "summary": "20 Paid Vacation Days (PTO), 10 Sick & Mental Health Days, 5 Personal Days, plus 11-12 Statutory / Federal Holidays.",
                 "details": (
-                    "Employees accrue 1.25 Earned Leave days per month. Unused Earned Leaves "
-                    "up to 30 days can be carried forward annually. Sick leave of more than 3 consecutive "
-                    "days requires a registered medical certificate."
+                    "Vacation PTO accrues at 1.67 days per month worked. Up to 10 days of unused vacation can be "
+                    "carried forward annually. Sick leave of more than 3 consecutive business days requires medical certification. "
+                    "Unused accrued vacation is fully encashable upon formal offboarding in compliance with provincial and federal labor standards."
                 )
             },
             "probation_policy": {
-                "title": "Probation and Confirmation Policy",
-                "category": "Employment Terms",
-                "summary": "Standard 3-month probation period with milestone reviews at 30, 60, and 90 days.",
+                "title": "Probation, Onboarding & Confirmation Policy",
+                "category": "Employment Standards",
+                "summary": "Standard 90-day (3-month) probationary period with milestone syncs at 30, 60, and 90 days.",
                 "details": (
-                    "During probation, employee progress is evaluated on core AI research, software engineering "
-                    "deliverables, and team collaboration. Notice period during probation is 15 days."
+                    "During probation, employee progress is evaluated on AI systems engineering deliverable quality, code review participation, "
+                    "and cross-functional team alignment. Notice period during probation is 2 weeks (10 business days); 4 weeks post-confirmation."
                 )
             },
             "remote_work_policy": {
-                "title": "Hybrid & Remote Work Policy",
-                "category": "Workplace",
-                "summary": "Flexible hybrid model: Core collaboration days Tuesday & Thursday.",
+                "title": "Hybrid Workplace & Remote Collaboration Policy",
+                "category": "Workplace Arrangements",
+                "summary": "Hybrid-first model: Core collaboration focus on Tuesday & Thursday; flexible remote work otherwise.",
                 "details": (
-                    "Engineers and researchers may work remotely with manager approval. Gyan Labs provides a "
-                    "$750 one-time home office setup stipend and $75/month high-speed internet reimbursement."
+                    "#Gyan Labs provides a $1,000 USD / $1,350 CAD one-time home office setup reimbursement and "
+                    "$100 USD / $135 CAD per month for high-speed fiber internet and mobile communication."
                 )
             },
             "equipment_policy": {
-                "title": "Hardware & Cloud Compute Allocation Policy",
-                "category": "IT & Infrastructure",
-                "summary": "Apple MacBook Pro M3 Max / Linux GPU Workstations & Cloud Compute Credits.",
+                "title": "Developer Hardware, IT Assets & GPU Compute Policy",
+                "category": "IT Infrastructure & Security",
+                "summary": "Apple MacBook Pro 16\" (M3 Max, 64GB RAM) / Linux Workstations, dual 4K displays, and dedicated Cloud GPU cluster access.",
                 "details": (
-                    "Every new engineer is entitled to a top-tier laptop, secondary 4K display, and dedicated "
-                    "Gyan Labs GPU cluster / Cloud sandbox access. Assets must be logged via IT Requisition."
+                    "Every new engineer is entitled to top-tier hardware, YubiKey 5C NFC dual security keys, and dedicated "
+                    "NVIDIA H100 / A100 GPU cluster access hosted in Canadian and US-East data centers. Requisitions are processed via the HRMS IT ticketing tool."
                 )
             },
             "learning_stipend": {
-                "title": "Continuous Learning & Research Conference Grant",
-                "category": "Benefits & Growth",
-                "summary": "$1,500 annual learning budget for AI research papers, courses, and conference travel.",
+                "title": "Continuous Learning & Tier-1 AI Conference Sponsorship",
+                "category": "Growth & Benefits",
+                "summary": "$2,000 USD / $2,700 CAD annual professional development budget + 100% conference sponsorship.",
                 "details": (
-                    "Employees presenting papers at major AI conferences (NeurIPS, ICML, CVPR, ACL) receive full "
-                    "travel and accommodation sponsorship from Gyan Labs."
+                    "Employees co-authoring or presenting papers at tier-1 AI conferences (NeurIPS, ICML, ICLR, CVPR, ACL, KDD, AAAI) "
+                    "receive 100% full corporate sponsorship including registration, flights, and accommodations."
+                )
+            },
+            "retirement_and_health": {
+                "title": "Extended Health, Dental & Retirement Plans (RRSP / 401k)",
+                "category": "Compensation & Benefits",
+                "summary": "100% employer-paid extended health/dental + 5% Group RRSP match (Canada) / 4% 401(k) match (US).",
+                "details": (
+                    "Comprehensive prescription drug, vision, paramedical, dental, and 24/7 EFAP mental health coverage. "
+                    "#Gyan Labs matches employee retirement contributions up to 5% base salary in Canada (Group RRSP) and 4% in the US (401k)."
                 )
             }
         }
 
     def search_policy(self, query: str) -> str:
         """
-        Search Gyan Labs HR policies by keyword.
+        Search #Gyan Labs HR policies by keyword or topic.
         """
         q = query.lower()
         matches = []
@@ -74,30 +84,30 @@ class PolicyManager:
                     f"**Details:** {p['details']}\n"
                 )
         if not matches:
-            return f"No policies found matching query '{query}'. Available topics: {', '.join(self.policies.keys())}."
+            return f"No policies found matching query '{query}'. Available policy areas: {', '.join(self.policies.keys())}."
         return "\n---\n".join(matches)
 
     def generate_onboarding_checklist(self, employee_name: str, designation: str, department: str) -> str:
         """
-        Generates a comprehensive Day-1 to Day-30 onboarding checklist for a new Gyan Labs hire.
+        Generates a comprehensive Day-1 to Day-30 onboarding roadmap tailored for a new #Gyan Labs hire.
         """
         return f"""
-# 🚀 Gyan Labs Onboarding Roadmap for {employee_name} ({designation} - {department})
+# 🚀 #Gyan Labs Onboarding Roadmap for {employee_name} ({designation} - {department})
 
-## Day 1: Welcome & Setup
+## Day 1: Welcome, Identity & Access Setup
 - [ ] Welcome email dispatched with corporate Google Workspace credentials (`@gyanlabs.ai`)
-- [ ] IT Workstation provisioned (MacBook Pro / GPU Workstation)
-- [ ] Added to Gyan Labs Slack channels: `#general`, `#engineering`, `#ai-research`, `#announcements`
+- [ ] IT Workstation provisioned (MacBook Pro 16" M3 Max / Linux Workstation + dual YubiKeys)
+- [ ] Added to #Gyan Labs Slack channels: `#general`, `#engineering`, `#ai-research`, `#announcements`
 - [ ] 1:1 Intro meeting with Reporting Manager
 
 ## Week 1: Ramp-up & Context
-- [ ] Complete Gyan Labs Code of Conduct & Information Security compliance
-- [ ] Local dev environment & Cloud GPU cluster access configured
-- [ ] Architecture deep-dive walkthrough with Team Tech Lead
+- [ ] Complete #Gyan Labs Security Compliance (SOC 2, Zero-Trust, PIPEDA/GDPR privacy)
+- [ ] Local dev environment & HashGyan Cloud GPU cluster sandbox access configured
+- [ ] Architecture deep-dive walkthrough with Team Systems Lead
 - [ ] Team welcome lunch / virtual coffee connect
 
 ## Month 1: Milestone & 30-Day Check-in
-- [ ] First code contribution / PR merged or research notebook published
-- [ ] 30-Day feedback review with Manager
-- [ ] Set OKRs (Objectives & Key Results) for the upcoming quarter
+- [ ] First code contribution / pull request merged or research experiment benchmarked
+- [ ] 30-Day feedback review with Reporting Manager
+- [ ] Finalize quarterly OKRs (Objectives & Key Results)
 """

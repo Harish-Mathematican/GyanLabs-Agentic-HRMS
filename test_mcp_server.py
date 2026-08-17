@@ -1,6 +1,6 @@
 """
-Direct Verification Runner for Gyan Labs HRMS Server (Canadian Roster)
-======================================================================
+Direct Verification Runner for #Gyan Labs HRMS Server (North American Roster)
+=============================================================================
 Runs an end-to-end smoke test across all FastMCP tools and prompts.
 """
 
@@ -35,7 +35,7 @@ from server import (
 
 def run_smoke_test():
     print("=" * 65)
-    print(" [*] STARTING GYAN LABS HRMS FAST-MCP SMOKE TEST (CANADIAN ROSTER)")
+    print(" [*] STARTING #GYAN LABS HRMS FAST-MCP SMOKE TEST")
     print("=" * 65)
 
     # 1. Directory lookup
@@ -62,7 +62,7 @@ def run_smoke_test():
     print("\n[3/7] Testing Leave System...")
     bal = get_employee_leave_balance("E003")
     print(f"  [PASS] Leave Balance:\n{bal}")
-    leave_res = apply_leave("E003", ["2026-10-15", "2026-10-16"], leave_type="Earned", reason="Vancouver Conference")
+    leave_res = apply_leave("E003", ["2026-10-15", "2026-10-16"], leave_type="Vacation", reason="Vancouver AI Conference")
     print(f"  [PASS] Leave Application Result:\n{leave_res}")
 
     # 4. IT Requisition
@@ -74,7 +74,7 @@ def run_smoke_test():
 
     # 5. Calendar Scheduling
     print("\n[5/7] Testing Smart Meeting Coordination...")
-    m_res = schedule_meeting("E001", "2026-09-12T15:00:00", "Gyan Labs Canada Strategy Review", attendees=["E002", "E003"])
+    m_res = schedule_meeting("E001", "2026-09-12T15:00:00", "#Gyan Labs Canada Strategy Review", attendees=["E002", "E003"])
     print(f"  [PASS] {m_res}")
 
     # 6. Policy Knowledge Base

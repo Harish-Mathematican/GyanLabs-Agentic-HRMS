@@ -171,21 +171,21 @@ def seed_services(
 
     for emp in employees_data:
         emp_id = emp["emp_id"]
-        # Custom realistic balances
-        leave_manager.employee_leaves[emp_id]["casual"] = random.randint(8, 12)
-        leave_manager.employee_leaves[emp_id]["sick"] = random.randint(7, 10)
-        leave_manager.employee_leaves[emp_id]["earned"] = random.randint(12, 18)
+        # Custom realistic North American PTO balances
+        leave_manager.employee_leaves[emp_id]["casual"] = random.randint(3, 5)   # Personal / Flex
+        leave_manager.employee_leaves[emp_id]["sick"] = random.randint(7, 10)    # Sick & Mental Health
+        leave_manager.employee_leaves[emp_id]["earned"] = random.randint(15, 20) # Vacation / PTO
 
         # Seed 2-4 past leave history events
         num_leaves = random.randint(2, 4)
         for _ in range(num_leaves):
             days_ago = random.randint(10, 120)
             leave_date = current_date - timedelta(days=days_ago)
-            category = random.choice(["Casual", "Sick", "Earned"])
+            category = random.choice(["Vacation PTO", "Sick Leave", "Personal Day"])
             reasons = {
-                "Casual": "Family event in Ontario and personal travel",
-                "Sick": "Seasonal flu recovery",
-                "Earned": "Vacation in Banff / Mont-Tremblant"
+                "Vacation PTO": "Family trip to Banff / Whistler / West Coast",
+                "Sick Leave": "Recovery from seasonal flu",
+                "Personal Day": "Personal errands and home appointments"
             }
 
             history_entry = {

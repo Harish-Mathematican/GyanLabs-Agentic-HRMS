@@ -1,8 +1,8 @@
 """
-Gyan Labs HRMS - Seed Services & Data Generator
-===============================================
+Gyan Labs HRMS - Seed Services & Data Generator (Canadian Tech Hub Roster)
+==========================================================================
 Populates employee directories, manager hierarchies, multi-category leave balances,
-scheduled calendar syncs, and IT requisition tickets for Gyan Labs / HashGyan.
+scheduled calendar syncs, and IT requisition tickets for Gyan Labs / HashGyan Canada.
 """
 
 from typing import Dict, List, Any
@@ -19,79 +19,140 @@ def seed_services(
     policy_manager: PolicyManager = None
 ) -> Dict[str, int]:
     """
-    Seeds all HRMS managers with coherent Gyan Labs enterprise data.
+    Seeds all HRMS managers with coherent Gyan Labs enterprise data
+    featuring an authentic, diverse Canadian workforce across Toronto, Vancouver & Montreal hubs.
     """
 
     employees_data = [
         # --- Executive Leadership & Founders ---
         {
             "emp_id": "E001",
-            "name": "Dr. Harish K.",
+            "name": "Dr. Harish Dhakal",
             "manager_id": None,
-            "email": "harish@gyanlabs.ai",
+            "email": "harish.dhakal@gyanlabs.ai",
             "department": "Executive",
             "designation": "Chief Technology Officer & Co-Founder"
         },
         {
             "emp_id": "E002",
-            "name": "Ananya Sharma",
+            "name": "Émilie Bouchard",
             "manager_id": None,
-            "email": "ananya.sharma@gyanlabs.ai",
+            "email": "emilie.bouchard@gyanlabs.ai",
             "department": "Executive",
-            "designation": "Head of AI Research & Product"
+            "designation": "Head of AI Research & Operations (Montreal Hub)"
         },
 
-        # --- AI Research & LLM Engineering (under Harish) ---
+        # --- AI Research & LLM Systems (under Dr. Harish Dhakal) ---
         {
             "emp_id": "E003",
-            "name": "Vikram Adithya",
+            "name": "Liam Tremblay",
             "manager_id": "E001",
-            "email": "vikram.adithya@gyanlabs.ai",
+            "email": "liam.tremblay@gyanlabs.ai",
             "department": "AI Research",
             "designation": "Principal AI Systems Architect"
         },
         {
             "emp_id": "E004",
-            "name": "Priya Nair",
+            "name": "Maya Campbell",
             "manager_id": "E003",
-            "email": "priya.nair@gyanlabs.ai",
+            "email": "maya.campbell@gyanlabs.ai",
             "department": "AI Research",
             "designation": "Senior Generative AI & Agentic Systems Engineer"
         },
         {
             "emp_id": "E005",
-            "name": "Rohan Deshmukh",
+            "name": "Olivier Roy",
             "manager_id": "E003",
-            "email": "rohan.deshmukh@gyanlabs.ai",
+            "email": "olivier.roy@gyanlabs.ai",
             "department": "AI Research",
-            "designation": "Machine Learning Research Engineer"
+            "designation": "Machine Learning Research Scientist"
         },
-
-        # --- Product, Platform & Cloud Infrastructure (under Ananya) ---
         {
             "emp_id": "E006",
-            "name": "Deepak Patel",
+            "name": "Chloe Gagnon",
+            "manager_id": "E003",
+            "email": "chloe.gagnon@gyanlabs.ai",
+            "department": "AI Research",
+            "designation": "LLM Alignment & Evaluation Engineer"
+        },
+
+        # --- Platform Engineering & Cloud Infrastructure (under Émilie) ---
+        {
+            "emp_id": "E007",
+            "name": "Lucas MacDonald",
             "manager_id": "E002",
-            "email": "deepak.patel@gyanlabs.ai",
+            "email": "lucas.macdonald@gyanlabs.ai",
             "department": "Engineering",
             "designation": "Staff Cloud & MLOps Infrastructure Lead"
         },
         {
-            "emp_id": "E007",
-            "name": "Sneha Sen",
-            "manager_id": "E006",
-            "email": "sneha.sen@gyanlabs.ai",
+            "emp_id": "E008",
+            "name": "Sophie Lefebvre",
+            "manager_id": "E007",
+            "email": "sophie.lefebvre@gyanlabs.ai",
             "department": "Product",
             "designation": "Senior Product Manager - Agentic Platforms"
         },
         {
-            "emp_id": "E008",
-            "name": "Karthik Raja",
-            "manager_id": "E006",
-            "email": "karthik.raja@gyanlabs.ai",
+            "emp_id": "E009",
+            "name": "Benjamin Côté",
+            "manager_id": "E007",
+            "email": "benjamin.cote@gyanlabs.ai",
             "department": "Engineering",
-            "designation": "Senior Fullstack & Developer Experience Engineer"
+            "designation": "Senior Distributed Systems Engineer"
         },
+        {
+            "emp_id": "E010",
+            "name": "Isabella Morin",
+            "manager_id": "E007",
+            "email": "isabella.morin@gyanlabs.ai",
+            "department": "Engineering",
+            "designation": "Fullstack Developer & MCP Integrations Engineer"
+        },
+
+        # --- Data Platform & Applied AI Solutions ---
+        {
+            "emp_id": "E011",
+            "name": "Marcus Leblanc",
+            "manager_id": "E002",
+            "email": "marcus.leblanc@gyanlabs.ai",
+            "department": "Data Engineering",
+            "designation": "Lead Data Platform Architect"
+        },
+        {
+            "emp_id": "E012",
+            "name": "Connor O'Connor",
+            "manager_id": "E011",
+            "email": "connor.oconnor@gyanlabs.ai",
+            "department": "Data Engineering",
+            "designation": "Senior Data Pipeline & Vector DB Engineer"
+        },
+
+        # --- Information Security & People Operations ---
+        {
+            "emp_id": "E013",
+            "name": "Charlotte Bélanger",
+            "manager_id": "E001",
+            "email": "charlotte.belanger@gyanlabs.ai",
+            "department": "Security & IT",
+            "designation": "Chief Information Security & Zero-Trust Lead"
+        },
+        {
+            "emp_id": "E014",
+            "name": "Jackson Fraser",
+            "manager_id": "E002",
+            "email": "jackson.fraser@gyanlabs.ai",
+            "department": "People Ops",
+            "designation": "Senior People Operations & Talent Partner"
+        },
+        {
+            "emp_id": "E015",
+            "name": "Audrey Simard",
+            "manager_id": "E014",
+            "email": "audrey.simard@gyanlabs.ai",
+            "department": "People Ops",
+            "designation": "Technical HR & Onboarding Specialist"
+        }
     ]
 
     # 1. Populate Employee Manager
@@ -100,7 +161,7 @@ def seed_services(
         employee_manager.employees[emp_id] = emp
         employee_manager.manager_map[emp_id] = emp["manager_id"]
 
-    # 2. Populate Leave Manager with realistic history and balanced pools
+    # 2. Populate Leave Manager with realistic history and Canadian PTO allowances
     current_date = date.today()
     request_id_counter = 101
 
@@ -109,7 +170,7 @@ def seed_services(
         # Custom realistic balances
         leave_manager.employee_leaves[emp_id]["casual"] = random.randint(8, 12)
         leave_manager.employee_leaves[emp_id]["sick"] = random.randint(7, 10)
-        leave_manager.employee_leaves[emp_id]["earned"] = random.randint(10, 15)
+        leave_manager.employee_leaves[emp_id]["earned"] = random.randint(12, 18)
 
         # Seed 2-4 past leave history events
         num_leaves = random.randint(2, 4)
@@ -118,9 +179,9 @@ def seed_services(
             leave_date = current_date - timedelta(days=days_ago)
             category = random.choice(["Casual", "Sick", "Earned"])
             reasons = {
-                "Casual": "Family event and personal travel",
-                "Sick": "Viral fever recovery",
-                "Earned": "Vacation and relaxation"
+                "Casual": "Family event in Ontario and personal travel",
+                "Sick": "Seasonal flu recovery",
+                "Earned": "Vacation in Banff / Mont-Tremblant"
             }
 
             history_entry = {
@@ -138,15 +199,16 @@ def seed_services(
     meeting_topics = [
         "Weekly Agentic AI Architecture Sync",
         "MCP Server Integration & Performance Review",
-        "Quarterly Roadmap Planning",
+        "Quarterly Canadian Tech Hub Roadmap Planning",
         "1:1 Bi-weekly Mentorship & Progress Sync",
         "Production Incident Post-Mortem & Safeguards",
-        "Model Context Protocol (MCP) Design Discussion"
+        "Model Context Protocol (MCP) Design Discussion",
+        "Zero-Trust Cloud Security & Compliance Audit"
     ]
     locations = [
-        "Google Meet - AI Room",
-        "Conference Room Horizon (Floor 4)",
-        "Zoom Meeting Room Alpha",
+        "Google Meet - Montreal Hub Room",
+        "Toronto Innovation Hub (Boardroom 5A)",
+        "Vancouver Pacific Lounge / Virtual",
         "HashGyan Command Center"
     ]
 
@@ -179,15 +241,15 @@ def seed_services(
 
     # 4. Populate IT Equipment & Requisition Tickets
     ticket_catalog = [
-        ("Apple MacBook Pro 16\" M3 Max (64GB RAM)", "Primary Developer Machine for AI Fine-Tuning", "High"),
-        ("Dell UltraSharp 32\" 4K USB-C Hub Monitor", "Dual-Monitor Workspace Setup", "Medium"),
-        ("Cloud GPU Instance Cluster Access (8x H100)", "Distributed Model Training & Evaluation", "Critical"),
+        ("Apple MacBook Pro 16\" M3 Max (64GB RAM)", "Primary Developer Machine for Agentic AI Workflows", "High"),
+        ("Dell UltraSharp 32\" 4K USB-C Hub Monitor", "Dual-Monitor Home Office Setup", "Medium"),
+        ("Cloud GPU Instance Cluster Access (8x H100)", "Distributed Model Training & Benchmark Evaluation", "Critical"),
         ("Logitech MX Master 3S + Mechanical Keyboard", "Ergonomic Peripherals Requisition", "Low"),
         ("YubiKey 5C NFC Enterprise Security Key", "Two-Factor Zero-Trust Access Token", "High"),
-        ("JetBrains All Products / Cursor AI Enterprise License", "Core IDE & Agentic Developer Workflow", "Medium")
+        ("JetBrains All Products / Cursor AI Enterprise License", "Core IDE & Agentic Developer Suite", "Medium")
     ]
 
-    num_tickets = random.randint(10, 16)
+    num_tickets = random.randint(15, 25)
     for _ in range(num_tickets):
         emp = random.choice(employees_data)
         item, reason, priority = random.choice(ticket_catalog)
@@ -201,7 +263,7 @@ def seed_services(
             "reason": reason,
             "priority": priority,
             "status": status,
-            "resolution_notes": "Provisioned and verified by IT Infrastructure Team." if status in ["Resolved", "Closed"] else None,
+            "resolution_notes": "Provisioned and verified by IT Security & Infrastructure Team." if status in ["Resolved", "Closed"] else None,
             "created_at": (datetime.now(timezone.utc) - timedelta(days=random.randint(1, 30))).isoformat(),
             "updated_at": datetime.now(timezone.utc).isoformat()
         }
@@ -224,6 +286,6 @@ if __name__ == "__main__":
     pm = PolicyManager()
 
     stats = seed_services(em, lm, mm, tm, pm)
-    print("Gyan Labs HRMS Seeding Completed:")
+    print("Gyan Labs Canada HRMS Seeding Completed:")
     for k, v in stats.items():
         print(f"  • {k.capitalize()}: {v}")

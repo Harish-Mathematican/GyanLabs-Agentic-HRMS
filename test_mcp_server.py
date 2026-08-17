@@ -1,6 +1,6 @@
 """
-Direct Verification Runner for Gyan Labs HRMS Server
-====================================================
+Direct Verification Runner for Gyan Labs HRMS Server (Canadian Roster)
+======================================================================
 Runs an end-to-end smoke test across all FastMCP tools and prompts.
 """
 
@@ -35,23 +35,23 @@ from server import (
 
 def run_smoke_test():
     print("=" * 65)
-    print(" [*] STARTING GYAN LABS HRMS FAST-MCP SMOKE TEST")
+    print(" [*] STARTING GYAN LABS HRMS FAST-MCP SMOKE TEST (CANADIAN ROSTER)")
     print("=" * 65)
 
     # 1. Directory lookup
     print("\n[1/7] Testing Employee Directory...")
-    details = get_employee_details("Dr. Harish K.")
+    details = get_employee_details("Dr. Harish Dhakal")
     print(f"  [PASS] Found Employee: {details['name']} ({details['designation']})")
     assert details["emp_id"] == "E001"
 
     reports = get_direct_reports("E001")
-    print(f"  [PASS] Direct reports under Harish: {[r['name'] for r in reports]}")
+    print(f"  [PASS] Direct reports under Dr. Harish: {[r['name'] for r in reports]}")
 
     # 2. Add new employee
     print("\n[2/7] Testing Add Employee...")
     msg = add_employee(
-        name="Tara Sen",
-        email="tara.sen@gyanlabs.ai",
+        name="Alexandre Tremblay",
+        email="alexandre.tremblay@gyanlabs.ai",
         manager_id="E003",
         department="AI Research",
         designation="NLP Research Scientist"
@@ -62,7 +62,7 @@ def run_smoke_test():
     print("\n[3/7] Testing Leave System...")
     bal = get_employee_leave_balance("E003")
     print(f"  [PASS] Leave Balance:\n{bal}")
-    leave_res = apply_leave("E003", ["2026-10-15", "2026-10-16"], leave_type="Earned", reason="Conference")
+    leave_res = apply_leave("E003", ["2026-10-15", "2026-10-16"], leave_type="Earned", reason="Vancouver Conference")
     print(f"  [PASS] Leave Application Result:\n{leave_res}")
 
     # 4. IT Requisition
@@ -74,22 +74,22 @@ def run_smoke_test():
 
     # 5. Calendar Scheduling
     print("\n[5/7] Testing Smart Meeting Coordination...")
-    m_res = schedule_meeting("E001", "2026-09-12T15:00:00", "Gyan Labs Executive Strategy Review", attendees=["E002", "E003"])
+    m_res = schedule_meeting("E001", "2026-09-12T15:00:00", "Gyan Labs Canada Strategy Review", attendees=["E002", "E003"])
     print(f"  [PASS] {m_res}")
 
     # 6. Policy Knowledge Base
     print("\n[6/7] Testing HR Policy Knowledge Base...")
     pol = search_hr_policy("learning")
     print(f"  [PASS] Policy match snippet:\n{pol[:160]}...")
-    checklist = generate_onboarding_checklist("Tara Sen", "NLP Research Scientist", "AI Research")
+    checklist = generate_onboarding_checklist("Alexandre Tremblay", "NLP Research Scientist", "AI Research")
     print(f"  [PASS] Generated checklist successfully ({len(checklist)} bytes)")
 
     # 7. Notification & Welcome Email
     print("\n[7/7] Testing Branded Email Engine...")
     mail_res = send_branded_welcome_email(
-        employee_name="Tara Sen",
-        employee_email="tara.sen@gyanlabs.ai",
-        manager_name="Vikram Adithya",
+        employee_name="Alexandre Tremblay",
+        employee_email="alexandre.tremblay@gyanlabs.ai",
+        manager_name="Liam Tremblay",
         designation="NLP Research Scientist",
         department="AI Research"
     )

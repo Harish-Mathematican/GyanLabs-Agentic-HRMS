@@ -1,6 +1,6 @@
 """
-Unit Test Suite for Gyan Labs HRMS Services
-============================================
+Unit Test Suite for Gyan Labs HRMS Services (Canadian Roster)
+=============================================================
 Tests Employee Directory, Leave Manager, Meeting Scheduler,
 IT Ticket Lifecycle, Policy Engine, and Mock Emailer.
 """
@@ -37,9 +37,11 @@ def fresh_hrms():
 
 def test_seed_services(fresh_hrms):
     em, lm, mm, tm, pm = fresh_hrms
-    assert len(em.employees) >= 8
+    assert len(em.employees) >= 15
     assert "E001" in em.employees
-    assert em.employees["E001"]["name"] == "Dr. Harish K."
+    assert em.employees["E001"]["name"] == "Dr. Harish Dhakal"
+    assert em.employees["E002"]["name"] == "Émilie Bouchard"
+    assert em.employees["E003"]["name"] == "Liam Tremblay"
 
 
 def test_add_and_search_employee(fresh_hrms):
@@ -47,8 +49,8 @@ def test_add_and_search_employee(fresh_hrms):
     new_id = em.get_next_emp_id()
     emp = EmployeeCreate(
         emp_id=new_id,
-        name="Alex Rivera",
-        email="alex.rivera@gyanlabs.ai",
+        name="William Roy",
+        email="william.roy@gyanlabs.ai",
         manager_id="E001",
         department="AI Research",
         designation="Junior AI Engineer"
@@ -57,13 +59,13 @@ def test_add_and_search_employee(fresh_hrms):
     assert new_id in em.employees
 
     # Search by name
-    results = em.search_employee_by_name("Alex Rivera")
+    results = em.search_employee_by_name("William Roy")
     assert new_id in results
 
     # Get details
     details = em.get_employee_details(new_id)
-    assert details["name"] == "Alex Rivera"
-    assert details["manager_name"] == "Dr. Harish K."
+    assert details["name"] == "William Roy"
+    assert details["manager_name"] == "Dr. Harish Dhakal"
 
 
 def test_leave_management(fresh_hrms):
@@ -77,7 +79,7 @@ def test_leave_management(fresh_hrms):
         emp_id="E003",
         leave_type="Casual",
         leave_dates=[today + timedelta(days=20), today + timedelta(days=21)],
-        reason="Vacation"
+        reason="Banff Vacation"
     )
     result = lm.apply_leave(req)
     assert "Leave approved" in result
@@ -89,7 +91,7 @@ def test_meeting_scheduling_and_conflicts(fresh_hrms):
     req = MeetingCreate(
         emp_id="E001",
         meeting_dt=future_dt,
-        topic="Gyan Labs Strategy Sync",
+        topic="Gyan Labs Montreal & Toronto AI Strategy Review",
         attendees=["E002", "E003"]
     )
     msg = mm.schedule_meeting(req)
@@ -118,7 +120,7 @@ def test_ticket_lifecycle(fresh_hrms):
 
     # Update status
     update_msg = tm.update_ticket_status(
-        TicketStatusUpdate(status="In Progress", resolution_notes="GPU cluster provisioned in US-East-1"),
+        TicketStatusUpdate(status="In Progress", resolution_notes="GPU cluster provisioned in Montreal data center"),
         t_id
     )
     assert "In Progress" in update_msg
@@ -129,7 +131,7 @@ def test_policy_manager(fresh_hrms):
     res = pm.search_policy("probation")
     assert "Probation and Confirmation Policy" in res
 
-    checklist = pm.generate_onboarding_checklist("Aarav Mehta", "ML Engineer", "AI Research")
+    checklist = pm.generate_onboarding_checklist("Chloe Gagnon", "LLM Alignment Engineer", "AI Research")
     assert "Gyan Labs Onboarding Roadmap" in checklist
 
 

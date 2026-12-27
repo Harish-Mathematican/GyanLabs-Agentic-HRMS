@@ -115,7 +115,7 @@ def run_smoke_test():
     print(f"  [PASS] {mail_res}")
 
     print("\n" + "=" * 65)
-    print(" [SUCCESS] ALL 8 SUBSYSTEMS PASSED WITH 100% REGIONAL ACCURACY!")
+    print(" [SUCCESS] All 8 checks passed.")
     print("=" * 65)
 
 

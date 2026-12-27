@@ -1,7 +1,7 @@
 [project]
 name = "gyanlabs-agentic-hrms"
 version = "1.0.0"
-description = "Autonomous Agentic HRMS Model Context Protocol (MCP) Server for Claude Desktop and AI Assistants."
+description = "A practice MCP server that gives an AI assistant 18 HR tools over made-up data."
 readme = "README.md"
 authors = [
     { name = "Gyan Labs / HashGyan Technologies", email = "contact@gyanlabs.ai" }
@@ -9,7 +9,7 @@ authors = [
 license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = [
-    "mcp[cli]>=1.9.4",
+    "mcp[cli]>=1.9.4,<2",
     "pydantic>=2.7.0",
     "python-dotenv>=1.0.0",
     "pytest>=8.0.0",
